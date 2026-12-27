@@ -6,6 +6,8 @@
   const stopPrayerBtn = document.getElementById('stopPrayerBtn');
   const prayerGears = document.getElementById('prayerGears');
   const choirAudio = document.getElementById('choirAudio');
+  const prayerMarquee = document.getElementById('prayerMarquee');
+  const marqueeText = document.getElementById('marqueeText');
 
   let prayerActive = false;
   let prayerIntervalId = null;
@@ -17,7 +19,14 @@
     self: 'Молитва на себя · тишина'
   };
 
-  // ---- Аудио (локальный файл) ----
+  // Латинские тексты для бегущей строки
+  const PRAYER_LATIN = {
+    luck: 'Fortuna favet audaci · Deus vult · In nomine Patris et Filii et Spiritus Sancti · Amen · ',
+    death: 'Memento mori · Requiem aeternam dona eis Domine · Et lux perpetua luceat eis · Amen · ',
+    self: 'Nosce te ipsum · Ora et labora · Pax vobiscum · Spiritus Sanctus · Amen · '
+  };
+
+  // ---- Аудио ----
   function startChoir() {
     if (!choirAudio) return;
     try {
@@ -25,9 +34,7 @@
       choirAudio.volume = 0.7;
       const p = choirAudio.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          startSynthChoir();
-        });
+        p.catch(() => { startSynthChoir(); });
       }
     } catch (e) {
       startSynthChoir();
@@ -41,7 +48,6 @@
     stopSynthChoir();
   }
 
-  // Ошибка загрузки файла — фолбэк на синтез
   if (choirAudio) {
     choirAudio.addEventListener('error', () => {
       if (prayerActive) startSynthChoir();
@@ -133,6 +139,27 @@
     }, 1300);
   }
 
+  // ---- Бегущая строка ----
+  function startMarquee(type) {
+    if (!prayerMarquee || !marqueeText) return;
+    const text = PRAYER_LATIN[type] || PRAYER_LATIN.luck;
+    marqueeText.textContent = text;
+
+    // Перезапуск анимации с начала
+    marqueeText.style.animation = 'none';
+    // Принудительный reflow, чтобы анимация началась заново
+    void marqueeText.offsetWidth;
+    marqueeText.style.animation = '';
+
+    prayerMarquee.classList.add('active');
+  }
+
+  function stopMarquee() {
+    if (!prayerMarquee) return;
+    prayerMarquee.classList.remove('active');
+    if (marqueeText) marqueeText.textContent = '';
+  }
+
   // ---- Секундомер ----
   function formatTime(sec) {
     const m = Math.floor(sec / 60);
@@ -161,6 +188,7 @@
     });
 
     startChoir();
+    startMarquee(type);
     prayerIntervalId = setInterval(updateStopwatch, 250);
   }
 
@@ -178,6 +206,7 @@
     });
 
     stopChoir();
+    stopMarquee();
     updateStopwatch();
   }
 
