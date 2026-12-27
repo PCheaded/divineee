@@ -75,6 +75,15 @@
             <div class="timer-label" id="timerLabel">Тишина · спокойствие</div>
             <button class="prayer-stop-btn" id="stopPrayerBtn">Прервать</button>
           </div>
+
+                    <!-- Регулятор громкости хора -->
+          <div class="volume-control" id="volumeControl">
+            <span class="volume-icon" id="volumeIcon">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider"
+                   min="0" max="100" value="70" step="1"
+                   aria-label="Громкость хора">
+            <span class="volume-value" id="volumeValue">70%</span>
+          </div>
                     <!-- Бегущая строка на латыни (появляется во время молитвы) -->
           <div class="prayer-marquee" id="prayerMarquee">
             <div class="marquee-track" id="marqueeTrack">
@@ -116,8 +125,12 @@
   </div>
 
   <!-- Скрытый аудио-элемент (локальный файл) -->
-  <audio id="choirAudio" loop preload="none" style="display:none">
+   <!-- Скрытые аудио-элементы (локальные файлы) -->
+  <audio id="choirAudio1" loop preload="none" style="display:none">
     <source src="music/choir_1.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="choirAudio2" loop preload="none" style="display:none">
+    <source src="music/choir_2.mp3" type="audio/mpeg">
   </audio>
 
   <script src="js/candle.js"></script>
