@@ -576,6 +576,52 @@ h1 {
   filter: drop-shadow(0 0 5px black);
 }
 
+/* ===== БЕГУЩАЯ СТРОКА НА ЛАТЫНИ ===== */
+.prayer-marquee {
+  position: relative;
+  z-index: 2;
+  margin-top: 1.2rem;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease, height 0.5s ease;
+  border-top: 1px dashed transparent;
+  border-bottom: 1px dashed transparent;
+}
+
+.prayer-marquee.active {
+  height: 2.2rem;
+  opacity: 1;
+  border-top-color: #3a3f47;
+  border-bottom-color: #3a3f47;
+}
+
+.marquee-track {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+}
+
+.marquee-text {
+  display: inline-block;
+  padding-left: 100%;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  color: #c9b88f;
+  text-shadow: 0 0 10px #b2986e60;
+  white-space: nowrap;
+  animation: marquee-scroll 22s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
