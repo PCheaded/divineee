@@ -5,13 +5,26 @@
   const timerLabel = document.getElementById('timerLabel');
   const stopPrayerBtn = document.getElementById('stopPrayerBtn');
   const prayerGears = document.getElementById('prayerGears');
-  const choirAudio = document.getElementById('choirAudio');
   const prayerMarquee = document.getElementById('prayerMarquee');
   const marqueeText = document.getElementById('marqueeText');
+
+  // Два аудио-элемента
+  const choirAudios = [
+    document.getElementById('choirAudio1'),
+    document.getElementById('choirAudio2')
+  ].filter(Boolean);
+
+  // Ползунок громкости
+  const volumeControl = document.getElementById('volumeControl');
+  const volumeSlider = document.getElementById('volumeSlider');
+  const volumeValue = document.getElementById('volumeValue');
+  const volumeIcon = document.getElementById('volumeIcon');
 
   let prayerActive = false;
   let prayerIntervalId = null;
   let prayerStartTime = 0;
+  let currentAudioIndex = 0; // какой файл играет сейчас
+  let volume = 0.7;          // 0..1
 
   const PRAYER_LABELS = {
     luck: 'Молитва на удачу · тишина',
@@ -19,20 +32,88 @@
     self: 'Молитва на себя · тишина'
   };
 
-  // Латинские тексты для бегущей строки
   const PRAYER_LATIN = {
     luck: 'Fortuna favet audaci · Deus vult · In nomine Patris et Filii et Spiritus Sancti · Amen · ',
     death: 'Memento mori · Requiem aeternam dona eis Domine · Et lux perpetua luceat eis · Amen · ',
     self: 'Nosce te ipsum · Ora et labora · Pax vobiscum · Spiritus Sanctus · Amen · '
   };
 
+  // ---- Громкость: загрузка/сохранение ----
+  function loadVolume() {
+    let saved = null;
+    try { saved = localStorage.getItem('divine_volume'); } catch (e) {}
+    if (saved !== null) {
+      const v = parseFloat(saved);
+      if (!isNaN(v) && v >= 0 && v <= 1) volume = v;
+    }
+    applyVolumeToUI();
+    applyVolumeToAudios();
+  }
+
+  function saveVolume() {
+    try { localStorage.setItem('divine_volume', String(volume)); } catch (e) {}
+  }
+
+  function applyVolumeToAudios() {
+    choirAudios.forEach(a => {
+      try { a.volume = volume; } catch (e) {}
+    });
+    if (typeof synthGain !== 'undefined' && synthGain) {
+      try { synthGain.gain.value = Math.min(volume, 1); } catch (e) {}
+    }
+  }
+
+  function applyVolumeToUI() {
+    if (!volumeSlider) return;
+    const pct = Math.round(volume * 100);
+    volumeSlider.value = pct;
+    volumeSlider.style.setProperty('--vol', pct + '%');
+    if (volumeValue) volumeValue.textContent = pct + '%';
+    if (volumeIcon) {
+      if (pct === 0) volumeIcon.textContent = '🔇';
+      else if (pct < 40) volumeIcon.textContent = '🔉';
+      else volumeIcon.textContent = '🔊';
+    }
+  }
+
+  function setVolumeFromSlider(pct) {
+    volume = Math.max(0, Math.min(1, pct / 100));
+    applyVolumeToUI();
+    applyVolumeToAudios();
+    saveVolume();
+  }
+
+  if (volumeSlider) {
+    volumeSlider.addEventListener('input', (e) => {
+      setVolumeFromSlider(parseFloat(e.target.value));
+    });
+  }
+
   // ---- Аудио ----
+  function getActiveAudio() {
+    if (choirAudios.length === 0) return null;
+    return choirAudios[currentAudioIndex % choirAudios.length];
+  }
+
   function startChoir() {
-    if (!choirAudio) return;
+    if (choirAudios.length === 0) {
+      startSynthChoir();
+      return;
+    }
+
+    // Останавливаем все, выбираем следующий файл
+    choirAudios.forEach(a => { try { a.pause(); } catch (e) {} });
+
+    // Чередование: каждый новый запуск — следующий файл
+    const active = getActiveAudio();
+    currentAudioIndex = (currentAudioIndex + 1) % choirAudios.length;
+
+    if (!active) { startSynthChoir(); return; }
+
     try {
-      choirAudio.currentTime = 0;
-      choirAudio.volume = 0.7;
-      const p = choirAudio.play();
+      active.currentTime = 0;
+      active.volume = volume;
+      const p = active.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => { startSynthChoir(); });
       }
@@ -42,17 +123,16 @@
   }
 
   function stopChoir() {
-    if (choirAudio) {
-      try { choirAudio.pause(); } catch (e) {}
-    }
+    choirAudios.forEach(a => { try { a.pause(); } catch (e) {} });
     stopSynthChoir();
   }
 
-  if (choirAudio) {
-    choirAudio.addEventListener('error', () => {
+  // Ошибка загрузки любого файла — фолбэк на синтез
+  choirAudios.forEach(a => {
+    a.addEventListener('error', () => {
       if (prayerActive) startSynthChoir();
     });
-  }
+  });
 
   // ---- Синтезированный хор (фолбэк) ----
   let audioCtx = null;
@@ -77,7 +157,7 @@
     const now = audioCtx.currentTime;
     synthGain = audioCtx.createGain();
     synthGain.gain.setValueAtTime(0, now);
-    synthGain.gain.linearRampToValueAtTime(0.18, now + 2.5);
+    synthGain.gain.linearRampToValueAtTime(Math.min(volume, 1) * 0.25, now + 2.5);
     synthGain.connect(audioCtx.destination);
 
     const freqs = [130.81, 155.56, 196.00, 261.63];
@@ -144,13 +224,9 @@
     if (!prayerMarquee || !marqueeText) return;
     const text = PRAYER_LATIN[type] || PRAYER_LATIN.luck;
     marqueeText.textContent = text;
-
-    // Перезапуск анимации с начала
     marqueeText.style.animation = 'none';
-    // Принудительный reflow, чтобы анимация началась заново
     void marqueeText.offsetWidth;
     marqueeText.style.animation = '';
-
     prayerMarquee.classList.add('active');
   }
 
@@ -179,6 +255,7 @@
 
     prayerTimer.classList.add('active');
     prayerGears.classList.add('active');
+    if (volumeControl) volumeControl.classList.add('active');
     timerLabel.textContent = PRAYER_LABELS[type] || 'Тишина · спокойствие';
     updateStopwatch();
 
@@ -199,6 +276,7 @@
     prayerActive = false;
     prayerTimer.classList.remove('active');
     prayerGears.classList.remove('active');
+    if (volumeControl) volumeControl.classList.remove('active');
 
     prayerBtns.forEach(btn => {
       btn.classList.remove('active');
@@ -220,4 +298,7 @@
     if (prayerActive) finishPrayer();
     stopChoir();
   });
+
+  // Инициализация громкости
+  loadVolume();
 })();
