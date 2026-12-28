@@ -707,6 +707,239 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+/* ===== КНОПКА «ГРЕШИТЬ» ===== */
+.sin-btn {
+  margin-top: 1.4rem;
+  width: 100%;
+  background: linear-gradient(145deg, #2a1c1c, #1a1212);
+  border-color: #6a3a3a;
+  color: #d9a3a3;
+  letter-spacing: 3px;
+  box-shadow: 0 4px 10px #00000070, inset 0 1px 0 #ffffff0d;
+}
+
+.sin-btn:hover {
+  background: linear-gradient(145deg, #3a2424, #241818);
+  border-color: #a55;
+  color: #fbb;
+  box-shadow: 0 0 16px #a55a5a70;
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО КОЛЕСА ===== */
+.sin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.sin-modal.open { display: flex; }
+
+.sin-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.85);
+  backdrop-filter: blur(4px);
+  animation: sin-fade-in 0.25s ease;
+}
+
+@keyframes sin-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.sin-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  background: #101317;
+  border: 1px solid #3a2f2f;
+  border-radius: 1.8rem;
+  padding: 1.8rem 1.6rem 2rem;
+  box-shadow: 0 30px 60px #000000cc, inset 0 1px 0 #ffffff0a;
+  animation: sin-pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes sin-pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.sin-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px dashed #3a2f2f;
+  padding-bottom: 0.8rem;
+}
+
+.sin-modal-header h3 {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: #d6b8b8;
+  text-transform: uppercase;
+}
+
+.sin-close {
+  background: none;
+  border: 1px solid #4a3a3a;
+  color: #a88;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sin-close:hover {
+  background: #2a1f1f;
+  border-color: #a55;
+  color: #fbb;
+}
+
+/* Колесо */
+.sin-wheel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto 1.2rem;
+}
+
+.sin-wheel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1a1e23 0%, #0e1114 70%);
+  border: 2px solid #3a2f2f;
+  box-shadow: 0 0 40px #000000cc, inset 0 0 30px #000000;
+  transition: transform 0.6s cubic-bezier(0.15, 0.9, 0.25, 1.05);
+  overflow: hidden;
+}
+
+.sin-segment {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 50%;
+  height: 50%;
+  transform-origin: 0 0;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.sin-segment-inner {
+  position: absolute;
+  inset: 0;
+  padding: 0.4rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 1.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.5px;
+  color: #d9c8b8;
+  text-align: center;
+  line-height: 1.2;
+  transition: color 0.2s;
+}
+
+.sin-segment-inner .sin-latin {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.72rem;
+  color: #f3e1c2;
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+.sin-segment-inner .sin-ru {
+  font-size: 0.6rem;
+  color: #9a8a7a;
+  text-transform: lowercase;
+}
+
+.sin-segment:hover .sin-segment-inner {
+  color: #fff;
+  background: radial-gradient(circle at 50% 0%, #ffffff12, transparent 70%);
+}
+
+.sin-segment:hover .sin-latin { color: #ffd; }
+
+/* Центральная втулка */
+.sin-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  height: 26%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2e2a24, #0e0d0b 80%);
+  border: 2px solid #4a3a3a;
+  box-shadow: 0 0 20px #000000cc, inset 0 2px 6px #000000;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  color: #6a4a4a;
+  pointer-events: none;
+}
+
+/* Указатель сверху */
+.sin-wheel-pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 18px solid #c9a860;
+  filter: drop-shadow(0 0 8px #c9a86090);
+  pointer-events: none;
+}
+
+/* Результат */
+.sin-result {
+  min-height: 2.6rem;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+.sin-result-latin {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  color: #e8d9b8;
+  text-shadow: 0 0 14px #c9a86070;
+  min-height: 1.4rem;
+  transition: opacity 0.3s;
+}
+
+.sin-result-ru {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  color: #a88;
+  text-transform: uppercase;
+  margin-top: 0.2rem;
+  min-height: 1.2rem;
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
