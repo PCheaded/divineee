@@ -1,16 +1,12 @@
 (function() {
-  // Регистрируем игру для греха "ira" (гнев)
   window.SinGames = window.SinGames || {};
 
   window.SinGames.ira = function(container, sinData) {
-    // Состояние
-    let currentTab = 'tear'; // 'tear' | 'words'
+    let currentTab = 'tear';
     let cleanupFns = [];
 
-    // ---- Построение UI ----
     container.innerHTML = '';
 
-    // Вкладки
     const tabs = document.createElement('div');
     tabs.className = 'game-tabs';
     tabs.innerHTML = `
@@ -23,7 +19,6 @@
     stage.className = 'game-stage';
     container.appendChild(stage);
 
-    // ---- Вариант 1: рвать бумагу ----
     function buildTearStage() {
       stage.innerHTML = '';
 
@@ -39,7 +34,6 @@
       let tearCount = 0;
       let drawing = false;
       let lastX = 0, lastY = 0;
-      let currentLine = null;
 
       function getPos(e) {
         const rect = paper.getBoundingClientRect();
@@ -54,11 +48,6 @@
         const pos = getPos(e);
         lastX = pos.x; lastY = pos.y;
 
-        // Создаём линию разрыва
-        currentLine = document.createElement('div');
-        currentLine.className = 'tear-line';
-        paper.appendChild(currentLine);
-
         tearCount++;
         counter.textContent = tearCount + (tearCount === 1 ? ' разрыв' : ' разрыва');
       }
@@ -72,7 +61,6 @@
         const len = Math.sqrt(dx * dx + dy * dy);
         if (len < 2) return;
 
-        // Линия
         const angle = Math.atan2(dy, dx) * 180 / Math.PI;
         const line = document.createElement('div');
         line.className = 'tear-line';
@@ -82,7 +70,6 @@
         line.style.transform = `rotate(${angle}deg)`;
         paper.appendChild(line);
 
-        // Периодически — царапина (вертикальная)
         if (Math.random() < 0.08) {
           const scratch = document.createElement('div');
           scratch.className = 'tear-scratch';
@@ -97,7 +84,6 @@
 
       function endDraw() {
         drawing = false;
-        currentLine = null;
       }
 
       paper.addEventListener('mousedown', startDraw);
@@ -108,7 +94,6 @@
       paper.addEventListener('touchmove', moveDraw, { passive: false });
       paper.addEventListener('touchend', endDraw);
 
-      // Кнопка очистки
       const clearBtn = document.createElement('button');
       clearBtn.className = 'tear-clear-btn';
       clearBtn.textContent = 'Новый лист';
@@ -117,7 +102,6 @@
         buildTearStage();
       });
 
-      // Сохранение слушателей для очистки
       cleanupFns.push(() => {
         paper.removeEventListener('mousedown', startDraw);
         paper.removeEventListener('mousemove', moveDraw);
@@ -129,7 +113,6 @@
       });
     }
 
-    // ---- Вариант 2: выплеснуть слова ----
     function buildWordsStage() {
       stage.innerHTML = '';
 
@@ -147,7 +130,6 @@
       sendBtn.textContent = 'Отправить в пламя';
       wrap.appendChild(sendBtn);
 
-      // Блок ответа
       const response = document.createElement('div');
       response.className = 'rage-response';
       response.innerHTML = `
@@ -159,7 +141,6 @@
 
       const responseText = response.querySelector('#rageResponseText');
 
-      // Случайные ответы
       const RESPONSES = [
         'Я тебя услышал.',
         'Ты имеешь на это право.',
@@ -180,13 +161,11 @@
         sendBtn.disabled = true;
         textarea.disabled = true;
 
-        // Случайный ответ
         const reply = RESPONSES[Math.floor(Math.random() * RESPONSES.length)];
         responseText.textContent = reply;
 
         response.classList.add('active');
 
-        // Через 6 секунд — сброс
         setTimeout(() => {
           response.classList.remove('active');
           textarea.value = '';
@@ -196,7 +175,6 @@
         }, 6000);
       });
 
-      // Enter + Ctrl для отправки
       textarea.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
           e.preventDefault();
@@ -204,9 +182,7 @@
         }
       });
 
-      cleanupFns.push(() => {
-        // Ничего специального, DOM удаляется при смене вкладки
-      });
+      cleanupFns.push(() => {});
     }
 
     function showTab(tab) {
@@ -224,10 +200,8 @@
       showTab(btn.dataset.tab);
     });
 
-    // Стартуем с первой вкладки
     showTab('tear');
 
-    // Возвращаем функцию очистки
     return function cleanup() {
       cleanupFns.forEach(fn => { try { fn(); } catch (e) {} });
       cleanupFns = [];

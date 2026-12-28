@@ -8,13 +8,11 @@
   const prayerMarquee = document.getElementById('prayerMarquee');
   const marqueeText = document.getElementById('marqueeText');
 
-  // Два аудио-элемента
   const choirAudios = [
     document.getElementById('choirAudio1'),
     document.getElementById('choirAudio2')
   ].filter(Boolean);
 
-  // Ползунок громкости
   const volumeControl = document.getElementById('volumeControl');
   const volumeSlider = document.getElementById('volumeSlider');
   const volumeValue = document.getElementById('volumeValue');
@@ -23,8 +21,8 @@
   let prayerActive = false;
   let prayerIntervalId = null;
   let prayerStartTime = 0;
-  let currentAudioIndex = 0; // какой файл играет сейчас
-  let volume = 0.7;          // 0..1
+  let currentAudioIndex = 0;
+  let volume = 0.7;
 
   const PRAYER_LABELS = {
     luck: 'Молитва на удачу · тишина',
@@ -38,7 +36,7 @@
     self: 'Nosce te ipsum · Ora et labora · Pax vobiscum · Spiritus Sanctus · Amen · '
   };
 
-  // ---- Громкость: загрузка/сохранение ----
+  // ---- Громкость ----
   function loadVolume() {
     let saved = null;
     try { saved = localStorage.getItem('divine_volume'); } catch (e) {}
@@ -101,10 +99,8 @@
       return;
     }
 
-    // Останавливаем все, выбираем следующий файл
     choirAudios.forEach(a => { try { a.pause(); } catch (e) {} });
 
-    // Чередование: каждый новый запуск — следующий файл
     const active = getActiveAudio();
     currentAudioIndex = (currentAudioIndex + 1) % choirAudios.length;
 
@@ -127,7 +123,6 @@
     stopSynthChoir();
   }
 
-  // Ошибка загрузки любого файла — фолбэк на синтез
   choirAudios.forEach(a => {
     a.addEventListener('error', () => {
       if (prayerActive) startSynthChoir();
@@ -299,6 +294,5 @@
     stopChoir();
   });
 
-  // Инициализация громкости
   loadVolume();
 })();

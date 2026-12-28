@@ -6,41 +6,34 @@
   const sinWheel = document.getElementById('sinWheel');
   const sinResultLatin = document.getElementById('sinResultLatin');
   const sinResultRu = document.getElementById('sinResultRu');
+  const sinGame = document.getElementById('sinGame');
 
   if (!sinBtn || !sinModal || !sinWheel) return;
 
   const SINS = [
-    { latin: 'Superbia',  ru: 'Гордыня',     color: '#7a2e3a' },
-    { latin: 'Avaritia',  ru: 'Алчность',    color: '#7a5a2e' },
-    { latin: 'Luxuria',   ru: 'Похоть',      color: '#6a2e5a' },
-    { latin: 'Invidia',   ru: 'Зависть',     color: '#2e5a3a' },
-    { latin: 'Gula',      ru: 'Чревоугодие', color: '#7a4a2e' },
-    { latin: 'Ira',       ru: 'Гнев',        color: '#8a2a2a' },
-    { latin: 'Acedia',    ru: 'Уныние',      color: '#2e3a5a' }
+    { latin: 'Superbia',  ru: 'Гордыня',     color: '#7a2e3a', game: 'superbia' },
+    { latin: 'Avaritia',  ru: 'Алчность',    color: '#7a5a2e', game: 'avaritia' },
+    { latin: 'Luxuria',   ru: 'Похоть',      color: '#6a2e5a', game: 'luxuria' },
+    { latin: 'Invidia',   ru: 'Зависть',     color: '#2e5a3a', game: 'invidia' },
+    { latin: 'Gula',      ru: 'Чревоугодие', color: '#7a4a2e', game: 'gula' },
+    { latin: 'Ira',       ru: 'Гнев',        color: '#8a2a2a', game: 'ira' },
+    { latin: 'Acedia',    ru: 'Уныние',      color: '#2e3a5a', game: 'acedia' }
   ];
+
+  const GAME_REGISTRY = window.SinGames = window.SinGames || {};
 
   const N = SINS.length;
   const SEG = 360 / N;
-
-  // Геометрия SVG
   const SIZE = 400;
   const CX = SIZE / 2;
   const CY = SIZE / 2;
-  const R = SIZE / 2 - 4;      // внешний радиус
-  const R_TEXT = R * 0.62;     // радиус для текста
+  const R = SIZE / 2 - 4;
 
-  // Угол в градусах → радианы. 0° = сверху (12 часов), по часовой стрелке.
-  function degToRad(deg) {
-    return (deg - 90) * Math.PI / 180;
-  }
-
-  // Точка на окружности
+  function degToRad(deg) { return (deg - 90) * Math.PI / 180; }
   function polar(cx, cy, r, deg) {
     const rad = degToRad(deg);
     return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
   }
-
-  // Путь сектора от startDeg до endDeg (по часовой стрелке)
   function sectorPath(startDeg, endDeg) {
     const p1 = polar(CX, CY, R, startDeg);
     const p2 = polar(CX, CY, R, endDeg);
@@ -53,12 +46,12 @@
     ].join(' ');
   }
 
-  let rotation = 0;       // текущий угол поворота колеса
+  let rotation = 0;
   let spinning = false;
+  let activeGameCleanup = null;
 
   function buildWheel() {
     sinWheel.innerHTML = '';
-
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', `0 0 ${SIZE} ${SIZE}`);
@@ -67,14 +60,12 @@
     svg.style.display = 'block';
     svg.style.overflow = 'visible';
 
-    // Группа, которая будет вращаться
     const g = document.createElementNS(svgNS, 'g');
     g.setAttribute('id', 'sinWheelGroup');
     g.style.transformOrigin = `${CX}px ${CY}px`;
     g.style.transition = 'transform 0.7s cubic-bezier(0.15, 0.9, 0.25, 1.05)';
     svg.appendChild(g);
 
-    // Сегменты
     SINS.forEach((sin, i) => {
       const startDeg = i * SEG;
       const endDeg = (i + 1) * SEG;
@@ -87,21 +78,15 @@
       path.style.cursor = 'pointer';
       path.style.transition = 'filter 0.2s';
 
-      path.addEventListener('mouseenter', () => {
-        path.style.filter = 'brightness(1.35)';
-      });
-      path.addEventListener('mouseleave', () => {
-        path.style.filter = '';
-      });
+      path.addEventListener('mouseenter', () => { path.style.filter = 'brightness(1.35)'; });
+      path.addEventListener('mouseleave', () => { path.style.filter = ''; });
       path.addEventListener('click', () => onSegmentClick(i));
 
       g.appendChild(path);
 
-      // Текст: латинское название + русское
-      // Центр сектора
       const midDeg = startDeg + SEG / 2;
+      const rot = midDeg - 90;
 
-      // Латинское название — по радиусу ближе к краю
       const pLatin = polar(CX, CY, R * 0.66, midDeg);
       const tLatin = document.createElementNS(svgNS, 'text');
       tLatin.setAttribute('x', pLatin.x);
@@ -112,16 +97,11 @@
       tLatin.setAttribute('font-family', 'Cinzel, Times New Roman, serif');
       tLatin.setAttribute('font-size', '15');
       tLatin.setAttribute('font-weight', '500');
-      tLatin.setAttribute('letter-spacing', '0.5');
       tLatin.textContent = sin.latin;
-      // Поворот текста: чтобы читался по радиусу (перпендикулярно радиусу)
-      // Верхние сектора читаем слева направо, нижние — тоже, поэтому поворачиваем на midDeg
-      const rot = midDeg - 90;
       tLatin.setAttribute('transform', `rotate(${rot} ${pLatin.x} ${pLatin.y})`);
       tLatin.style.pointerEvents = 'none';
       g.appendChild(tLatin);
 
-      // Русское название — ближе к центру
       const pRu = polar(CX, CY, R * 0.42, midDeg);
       const tRu = document.createElementNS(svgNS, 'text');
       tRu.setAttribute('x', pRu.x);
@@ -138,7 +118,6 @@
       g.appendChild(tRu);
     });
 
-    // Центральная втулка
     const hub = document.createElementNS(svgNS, 'circle');
     hub.setAttribute('cx', CX);
     hub.setAttribute('cy', CY);
@@ -162,40 +141,44 @@
     sinWheel.appendChild(svg);
   }
 
-  // Вращение к выбранному сегменту
+  function clearGame() {
+    if (typeof activeGameCleanup === 'function') {
+      try { activeGameCleanup(); } catch (e) {}
+      activeGameCleanup = null;
+    }
+    if (sinGame) sinGame.innerHTML = '';
+  }
+
   function onSegmentClick(index) {
     if (spinning) return;
     spinning = true;
 
     const sin = SINS[index];
-
     sinResultLatin.textContent = sin.latin;
     sinResultRu.textContent = sin.ru;
 
-    // Центр сегмента в градусах от «верха» (0° = 12 часов, по часовой)
     const segCenter = index * SEG + SEG / 2;
-
-    // Текущий поворот колеса по модулю 360
     const currentMod = ((rotation % 360) + 360) % 360;
-
-    // Нужно повернуть колесо так, чтобы центр сегмента оказался на 0° (под указателем).
-    // Если колесо повёрнуто на R, сегмент с центром segCenter оказывается на (segCenter + R) mod 360.
-    // Хотим: (segCenter + R_new) mod 360 = 0  =>  R_new = -segCenter mod 360.
     const targetMod = ((360 - segCenter) % 360 + 360) % 360;
-
-    // Дельта от текущего положения
     let delta = targetMod - currentMod;
     if (delta < 0) delta += 360;
-
-    // Добавляем два полных оборота для эффекта
     rotation += delta + 360 * 2;
 
     const g = document.getElementById('sinWheelGroup');
-    if (g) {
-      g.style.transform = `rotate(${rotation}deg)`;
-    }
+    if (g) g.style.transform = `rotate(${rotation}deg)`;
 
-    setTimeout(() => { spinning = false; }, 750);
+    setTimeout(() => {
+      spinning = false;
+      clearGame();
+      const gameKey = sin.game;
+      const initGame = GAME_REGISTRY[gameKey];
+      if (typeof initGame === 'function' && sinGame) {
+        const cleanup = initGame(sinGame, sin);
+        if (typeof cleanup === 'function') activeGameCleanup = cleanup;
+      } else if (sinGame) {
+        sinGame.innerHTML = '<div style="text-align:center;color:#6a5a5a;font-size:0.78rem;letter-spacing:1px;font-style:italic;">Мини-игра для этого греха ещё не готова</div>';
+      }
+    }, 750);
   }
 
   function openModal() {
@@ -203,6 +186,7 @@
     sinModal.setAttribute('aria-hidden', 'false');
     sinResultLatin.textContent = '';
     sinResultRu.textContent = '';
+    clearGame();
     document.body.style.overflow = 'hidden';
   }
 
@@ -210,6 +194,7 @@
     sinModal.classList.remove('open');
     sinModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    clearGame();
   }
 
   sinBtn.addEventListener('click', openModal);
