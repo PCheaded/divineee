@@ -38,9 +38,10 @@
           <button class="btn" id="extinguishBtn">Потушить</button>
         </div>
         <div class="candle-note" id="candleStatus">Свеча не горит</div>
-                <button class="btn sin-btn" id="sinBtn">Грешить</button>
+
+        <button class="btn sin-btn" id="sinBtn">Грешить</button>
       </div>
-      
+
       <!-- Правая панель -->
       <div class="tasks-panel">
         <!-- Молитва -->
@@ -77,7 +78,7 @@
             <button class="prayer-stop-btn" id="stopPrayerBtn">Прервать</button>
           </div>
 
-                    <!-- Регулятор громкости хора -->
+          <!-- Регулятор громкости -->
           <div class="volume-control" id="volumeControl">
             <span class="volume-icon" id="volumeIcon">🔊</span>
             <input type="range" class="volume-slider" id="volumeSlider"
@@ -85,7 +86,8 @@
                    aria-label="Громкость хора">
             <span class="volume-value" id="volumeValue">70%</span>
           </div>
-                    <!-- Бегущая строка на латыни (появляется во время молитвы) -->
+
+          <!-- Бегущая строка на латыни -->
           <div class="prayer-marquee" id="prayerMarquee">
             <div class="marquee-track" id="marqueeTrack">
               <span class="marquee-text" id="marqueeText"></span>
@@ -123,7 +125,8 @@
     </div>
 
     <div class="gear-decoration">⚙️</div>
-        <!-- Модальное окно: колесо смертных грехов -->
+
+    <!-- Модальное окно: колесо смертных грехов -->
     <div class="sin-modal" id="sinModal" aria-hidden="true">
       <div class="sin-modal-backdrop" id="sinBackdrop"></div>
       <div class="sin-modal-content">
@@ -143,12 +146,14 @@
           <div class="sin-result-latin" id="sinResultLatin"></div>
           <div class="sin-result-ru" id="sinResultRu"></div>
         </div>
+
+        <!-- Контейнер для мини-игры выбранного греха -->
+        <div class="sin-game" id="sinGame"></div>
       </div>
     </div>
   </div>
 
-  <!-- Скрытый аудио-элемент (локальный файл) -->
-   <!-- Скрытые аудио-элементы (локальные файлы) -->
+  <!-- Скрытые аудио-элементы (локальные файлы) -->
   <audio id="choirAudio1" loop preload="none" style="display:none">
     <source src="music/choir_1.mp3" type="audio/mpeg">
   </audio>
@@ -156,10 +161,12 @@
     <source src="music/choir_2.mp3" type="audio/mpeg">
   </audio>
 
+  <!-- Скрипты -->
   <script src="js/candle.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/tasks.js"></script>
   <script src="js/prayer.js"></script>
-    <script src="js/sin.js"></script>
+  <script src="js/sin.js"></script>
+  <script src="js/sins/ira.js"></script>
 </body>
 </html>
