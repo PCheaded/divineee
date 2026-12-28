@@ -1359,6 +1359,224 @@ h1 {
   pointer-events: none;
 }
 
+/* ============================================================
+   ЛЕНЬ (Acedia)
+   ============================================================ */
+.ace-alarm,
+.ace-couch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+/* ---- Вариант 1: будильник ---- */
+.ace-alarm-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #b8a8c8;
+  padding: 0 0.3rem;
+}
+
+.ace-alarm-info b {
+  color: #e8d8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ace-clock {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 0;
+}
+
+.ace-clock-face {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #2a1e2e 0%, #140e18 80%);
+  border: 2px solid #4a3a52;
+  box-shadow: inset 0 0 20px #000000cc, 0 6px 14px #00000080;
+  position: relative;
+}
+
+/* Стрелки часов */
+.ace-clock-face::before,
+.ace-clock-face::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  background: #b8a8c8;
+  transform-origin: 50% 100%;
+  border-radius: 2px;
+}
+
+.ace-clock-face::before {
+  width: 3px;
+  height: 32px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.ace-clock-face::after {
+  width: 2px;
+  height: 40px;
+  transform: translateX(-50%) rotate(160deg);
+}
+
+.ace-clock.ringing .ace-clock-face {
+  animation: ace-shake 0.15s infinite;
+  border-color: #ff7a9a;
+  box-shadow: inset 0 0 20px #000000cc, 0 0 24px #ff7a9a80, 0 6px 14px #00000080;
+}
+
+@keyframes ace-shake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-2px, 1px) rotate(-1.5deg); }
+  50% { transform: translate(2px, -1px) rotate(1.5deg); }
+  75% { transform: translate(-1px, -1px) rotate(-0.8deg); }
+  100% { transform: translate(1px, 1px) rotate(0.8deg); }
+}
+
+.ace-alarm-btn {
+  position: relative;
+  background: linear-gradient(145deg, #3a2a42, #241a2c);
+  border: 2px solid #5a4a62;
+  color: #e8d8f0;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  transition: 0.15s;
+  box-shadow: 0 6px 14px #00000080, inset 0 2px 6px #ffffff12;
+  user-select: none;
+}
+
+.ace-alarm-btn span {
+  font-size: 0.58rem;
+  letter-spacing: 2px;
+  color: #a89ab8;
+}
+
+.ace-alarm-btn:hover {
+  border-color: #a392c8;
+  box-shadow: 0 0 18px #a392c870, inset 0 2px 6px #ffffff12;
+}
+
+.ace-alarm-btn:active,
+.ace-alarm-btn.pressed {
+  transform: scale(0.94);
+  background: linear-gradient(145deg, #4a3a52, #2e2238);
+  box-shadow: inset 0 5px 14px #000000;
+}
+
+.ace-alarm-btn.ringing {
+  border-color: #ff7a9a;
+  background: linear-gradient(145deg, #5a2a3a, #3a1a28);
+  color: #ffd0d8;
+  animation: ace-pulse 0.4s infinite alternate ease-in-out;
+  box-shadow: 0 0 24px #ff7a9a90, inset 0 0 14px #ff7a9a40;
+}
+
+@keyframes ace-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.07); }
+}
+
+.ace-ring-bar {
+  width: 100%;
+  max-width: 260px;
+  height: 6px;
+  background: #1a141e;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px #000;
+}
+
+.ace-ring-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7a9a, #ff4a6a);
+  border-radius: 3px;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px #ff7a9a90;
+}
+
+/* ---- Вариант 2: вечный диван ---- */
+.ace-couch {
+  width: 100%;
+}
+
+.ace-canvas {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  border-radius: 1.2rem;
+  display: block;
+  box-shadow: 0 8px 24px #00000080, inset 0 0 30px #00000040;
+  border: 1px solid #3a2a4a;
+  touch-action: none;
+}
+
+.ace-couch-hud {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #e8d0f8;
+  text-shadow: 0 0 10px #b07ad880;
+  pointer-events: none;
+  z-index: 3;
+  transition: 0.15s;
+}
+
+.ace-couch-hud.flash {
+  color: #fff;
+  text-shadow: 0 0 16px #ff9ad8;
+}
+
+.ace-hud-item span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ace-couch-message {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  text-align: center;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 1.5px;
+  padding: 1rem;
+  background: rgba(15, 8, 20, 0.9);
+  border: 1px solid #6a4a7a;
+  border-radius: 1rem;
+  box-shadow: 0 0 30px #000000cc, inset 0 0 20px #000000;
+  z-index: 5;
+  pointer-events: none;
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
