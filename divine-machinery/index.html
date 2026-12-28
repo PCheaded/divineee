@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divine Machinery · Храм</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="divine-machine">
+    <div class="machine-header">
+      <div class="title-section">
+        <span class="gear-icon">⚙️</span>
+        <div>
+          <h1>Divine Machinery</h1>
+          <div class="sub">Sanctum Sanctorum</div>
+        </div>
+      </div>
+      <div style="font-size: 1.5rem; opacity: 0.3; letter-spacing: 6px;">✧</div>
+    </div>
+
+    <div class="machine-grid">
+      <!-- Левая панель -->
+      <div class="temple-panel">
+        <div class="temple-title">🕯️ Свеча в храме 🕯️</div>
+
+        <div class="candle-area">
+          <div class="candle-container">
+            <div class="flame" id="flame"></div>
+            <div class="wick"></div>
+            <div class="wax"></div>
+            <div class="candle-stand"></div>
+          </div>
+        </div>
+
+        <div class="candle-controls">
+          <button class="btn" id="lightBtn">Зажечь</button>
+          <button class="btn" id="extinguishBtn">Потушить</button>
+        </div>
+        <div class="candle-note" id="candleStatus">Свеча не горит</div>
+
+        <button class="btn sin-btn" id="sinBtn">Грешить</button>
+      </div>
+
+      <!-- Правая панель -->
+      <div class="tasks-panel">
+        <!-- Молитва -->
+        <div class="prayer-panel">
+          <div class="prayer-gears" id="prayerGears">
+            <span class="bg-gear g1">⚙️</span>
+            <span class="bg-gear g2">⚙️</span>
+            <span class="bg-gear g3">⚙️</span>
+            <span class="bg-gear g4">⚙️</span>
+          </div>
+
+          <div class="prayer-header">
+            <h2>🙏 Молитва</h2>
+          </div>
+
+          <div class="prayer-buttons">
+            <button class="prayer-btn" id="prayerLuck" data-type="luck">
+              <span class="prayer-icon">🍀</span>
+              <span>На удачу</span>
+            </button>
+            <button class="prayer-btn" id="prayerDeath" data-type="death">
+              <span class="prayer-icon">🕯️</span>
+              <span>На смерть</span>
+            </button>
+            <button class="prayer-btn" id="prayerSelf" data-type="self">
+              <span class="prayer-icon">🧘</span>
+              <span>На себя</span>
+            </button>
+          </div>
+
+          <div class="prayer-timer" id="prayerTimer">
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-label" id="timerLabel">Тишина · спокойствие</div>
+            <button class="prayer-stop-btn" id="stopPrayerBtn">Прервать</button>
+          </div>
+
+          <!-- Регулятор громкости -->
+          <div class="volume-control" id="volumeControl">
+            <span class="volume-icon" id="volumeIcon">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider"
+                   min="0" max="100" value="70" step="1"
+                   aria-label="Громкость хора">
+            <span class="volume-value" id="volumeValue">70%</span>
+          </div>
+
+          <!-- Бегущая строка на латыни -->
+          <div class="prayer-marquee" id="prayerMarquee">
+            <div class="marquee-track" id="marqueeTrack">
+              <span class="marquee-text" id="marqueeText"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Календарь -->
+        <div class="calendar-card">
+          <div class="calendar-header">
+            <h2 id="monthYear">Месяц</h2>
+            <div class="calendar-nav">
+              <button class="nav-btn" id="prevMonth">←</button>
+              <button class="nav-btn" id="nextMonth">→</button>
+            </div>
+          </div>
+          <div class="weekdays">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+          </div>
+          <div class="days-grid" id="daysGrid"></div>
+        </div>
+
+        <!-- Дела -->
+        <div class="todo-card">
+          <div class="todo-header">
+            <h2>📜 Дела</h2>
+          </div>
+          <ul class="task-list" id="taskList"></ul>
+          <div class="add-task-form">
+            <input type="text" class="add-task-input" id="taskInput" placeholder="Новое дело...">
+            <button class="add-btn" id="addTaskBtn">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gear-decoration">⚙️</div>
+
+    <!-- Модальное окно: колесо смертных грехов -->
+    <div class="sin-modal" id="sinModal" aria-hidden="true">
+      <div class="sin-modal-backdrop" id="sinBackdrop"></div>
+      <div class="sin-modal-content">
+        <div class="sin-modal-header">
+          <h3>⚔️ Семь смертных грехов</h3>
+          <button class="sin-close" id="sinClose" aria-label="Закрыть">✕</button>
+        </div>
+
+        <div class="sin-wheel-wrap">
+          <div class="sin-wheel-pointer"></div>
+          <div class="sin-wheel" id="sinWheel">
+            <!-- сегменты генерируются JS -->
+          </div>
+        </div>
+
+        <div class="sin-result" id="sinResult">
+          <div class="sin-result-latin" id="sinResultLatin"></div>
+          <div class="sin-result-ru" id="sinResultRu"></div>
+        </div>
+
+        <!-- Контейнер для мини-игры выбранного греха -->
+        <div class="sin-game" id="sinGame"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрытые аудио-элементы (локальные файлы) -->
+  <audio id="choirAudio1" loop preload="none" style="display:none">
+    <source src="music/choir_1.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="choirAudio2" loop preload="none" style="display:none">
+    <source src="music/choir_2.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Скрипты -->
+  <script src="js/candle.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/prayer.js"></script>
+  <script src="js/sin.js"></script>
+  <script src="js/sins/ira.js"></script>
+</body>
+</html>
