@@ -43,6 +43,7 @@
       checkbox.checked = task.completed;
       checkbox.addEventListener('change', (e) => {
         tasks[index].completed = e.target.checked;
+                if (e.target.checked && window.Achievements) window.Achievements.unlock('tasks_done');
         saveTasks();
         renderTasks();
       });
@@ -78,6 +79,7 @@
     const text = taskInput.value.trim();
     if (!text) return;
     tasks.push({ text, completed: false });
+        if (window.Achievements) window.Achievements.unlock('tasks_first');
     taskInput.value = '';
     saveTasks();
     renderTasks();
