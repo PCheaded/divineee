@@ -40,6 +40,7 @@
         <div class="candle-note" id="candleStatus">Свеча не горит</div>
 
         <button class="btn sin-btn" id="sinBtn">Грешить</button>
+      <button class="btn ach-btn" id="achBtn">Достижения</button>
       </div>
 
       <!-- Правая панель -->
@@ -122,6 +123,24 @@
           </div>
         </div>
       </div>
+          <!-- Модальное окно: достижения -->
+    <div class="ach-modal" id="achModal" aria-hidden="true">
+      <div class="ach-modal-backdrop" id="achBackdrop"></div>
+      <div class="ach-modal-content">
+        <div class="ach-modal-header">
+          <h3>🏆 Достижения</h3>
+          <button class="ach-close" id="achClose" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="ach-progress">
+          <div class="ach-progress-bar"><div class="ach-progress-fill" id="achProgressFill"></div></div>
+          <div class="ach-progress-text" id="achProgressText">0 / 0</div>
+        </div>
+        <div class="ach-list" id="achList"></div>
+      </div>
+    </div>
+
+    <!-- Контейнер для всплывающих уведомлений -->
+    <div class="ach-toasts" id="achToasts"></div>
     </div>
 
     <div class="gear-decoration">⚙️</div>
@@ -170,5 +189,6 @@
   <script src="js/sins/ira.js"></script>
   <script src="js/sins/luxuria.js"></script>
   <script src="js/sins/acedia.js"></script>
+    <script src="js/achievements.js"></script>
 </body>
 </html>
