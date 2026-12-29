@@ -95,6 +95,20 @@
     return `${pad2(m)}:${pad2(s)}`;
   }
 
+  function hideAllSteps() {
+    if (stepName) stepName.style.display = 'none';
+    if (stepReason) stepReason.style.display = 'none';
+    if (stepWheel) stepWheel.style.display = 'none';
+    if (stepPrayer) stepPrayer.style.display = 'none';
+    if (confDialog) confDialog.style.display = 'none';
+  }
+
+  function scrollDialogIntoView() {
+    if (confDialog && confDialog.scrollIntoView) {
+      try { confDialog.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+    }
+  }
+
   function startChoir() {
     const audios = [
       document.getElementById('choirAudio1'),
@@ -203,11 +217,8 @@
     confReasonError.textContent = '';
     confWheelResult.textContent = '';
 
-    stepName.style.display = 'block';
-    stepReason.style.display = 'none';
-    stepWheel.style.display = 'none';
-    stepPrayer.style.display = 'none';
-    confDialog.style.display = 'none';
+    hideAllSteps();
+    if (stepName) stepName.style.display = 'block';
 
     confScene.classList.remove('iris-mode', 'theodore-mode');
     confPentagram.classList.remove('active');
@@ -227,21 +238,22 @@
     confNameError.textContent = '';
     targetName = name;
 
-    if (isIrisName(name)) {
-      mode = 'iris';
-      startIrisDialog();
-      return;
-    }
-
+    // Важно: сначала Теодор (чтобы «сын Сошедшей» не ловился как Сошедшая)
     if (isTheodoreName(name)) {
       mode = 'theodore';
       startTheodoreDialog();
       return;
     }
 
+    if (isIrisName(name)) {
+      mode = 'iris';
+      startIrisDialog();
+      return;
+    }
+
     if (isGodName(name)) {
       mode = 'god';
-      stepName.style.display = 'none';
+      hideAllSteps();
       stepWheel.style.display = 'block';
       confWheelLabel.textContent = 'Какой грех ты хочешь закрыть?';
       buildWheel();
@@ -249,7 +261,7 @@
     }
 
     mode = 'default';
-    stepName.style.display = 'none';
+    hideAllSteps();
     stepReason.style.display = 'block';
     confReasonLabel.textContent = `За что ты извиняешься перед «${name}»?`;
     confReasonInput.focus();
@@ -263,7 +275,7 @@
     }
     confReasonError.textContent = '';
     reasonText = text;
-    stepReason.style.display = 'none';
+    hideAllSteps();
     stepWheel.style.display = 'block';
     confWheelLabel.textContent = 'Какой грех ты хочешь закрыть?';
     buildWheel();
@@ -413,7 +425,7 @@
   // ============================================================
   function startIrisDialog() {
     stage = 'dialog';
-    stepName.style.display = 'none';
+    hideAllSteps();
     confDialog.style.display = 'block';
 
     confDialogSpeaker.textContent = 'Сошедшая';
@@ -433,6 +445,8 @@
       btn.addEventListener('click', () => showIrisDialog2());
       confDialogChoices.appendChild(btn);
     });
+
+    scrollDialogIntoView();
   }
 
   function showIrisDialog2() {
@@ -452,11 +466,11 @@
   }
 
   // ============================================================
-  // ДИАЛОГ ТЕОДОРА (стоический, сдержанный)
+  // ДИАЛОГ ТЕОДОРА (стоический)
   // ============================================================
   function startTheodoreDialog() {
     stage = 'dialog';
-    stepName.style.display = 'none';
+    hideAllSteps();
     confDialog.style.display = 'block';
 
     confDialogSpeaker.textContent = 'Теодор';
@@ -476,6 +490,8 @@
       btn.addEventListener('click', () => showTheodoreDialog2());
       confDialogChoices.appendChild(btn);
     });
+
+    scrollDialogIntoView();
   }
 
   function showTheodoreDialog2() {
@@ -499,7 +515,7 @@
   // ============================================================
   function startPrayer() {
     stage = 'prayer';
-    stepWheel.style.display = 'none';
+    hideAllSteps();
     stepPrayer.style.display = 'block';
 
     const isIris = mode === 'iris';
