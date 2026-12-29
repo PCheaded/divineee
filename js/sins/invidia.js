@@ -35,11 +35,12 @@
       'Он — твой идеал. Он — не ты. И никогда не будет.'
     ];
 
-    const CHOSEN_COUNT = 3; // сколько врагов / черт собрать
-    let step = 'names';     // 'names' | 'wheel' | 'result'
-    let enemies = [];       // массив имён
+    const CHOSEN_COUNT = 3;
+    let step = 'names';
+    let enemies = [];
     let currentEnemyIndex = 0;
-    let chosenTraits = [];  // массив { enemy, trait }
+    let chosenTraits = [];       // { enemy, trait }
+    let chosenTraitIds = new Set(); // для исключения повторов
     let wheelRotation = 0;
     let spinning = false;
     let selectedTraitIndex = 0;
@@ -102,11 +103,13 @@
         enemies = names;
         currentEnemyIndex = 0;
         chosenTraits = [];
+        chosenTraitIds = new Set();
+        wheelRotation = 0;
         selectedTraitIndex = 0;
+        spinning = false;
         renderWheelStage();
       });
 
-      // Enter — на следующее поле или на кнопку
       inputs.querySelectorAll('.inv-input').forEach((inp, i, arr) => {
         inp.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
@@ -123,6 +126,7 @@
     // ---- ШАГ 2: КОЛЕСО ЧЕРТ ----
     function renderWheelStage() {
       step = 'wheel';
+      spinning = false; // сбрасываем блокировку перед новой отрисовкой
       stage.innerHTML = '';
 
       const enemyName = enemies[currentEnemyIndex];
@@ -141,7 +145,6 @@
       prompt.textContent = 'Что ты хочешь у него забрать?';
       stage.appendChild(prompt);
 
-      // Колесо
       const wheelWrap = document.createElement('div');
       wheelWrap.className = 'inv-wheel-wrap';
       stage.appendChild(wheelWrap);
@@ -155,12 +158,10 @@
       wheel.id = 'invWheel';
       wheelWrap.appendChild(wheel);
 
-      // Центр колеса
       const center = document.createElement('div');
       center.className = 'inv-wheel-center';
       wheelWrap.appendChild(center);
 
-      // ---- SVG-колесо ----
       const N = TRAITS.length;
       const SEG = 360 / N;
       const SIZE = 360;
@@ -199,7 +200,6 @@
       g.style.transition = 'transform 0.6s cubic-bezier(0.15, 0.9, 0.25, 1.05)';
       svg.appendChild(g);
 
-      // Палитра секторов — приглушённые, серо-голубые с лёгким золотом
       const palette = [
         '#3a4a5a', '#4a5a6a', '#5a6a7a', '#6a7a8a',
         '#7a8a9a', '#5a5a6a', '#4a4a5a', '#3a3a4a',
@@ -209,26 +209,29 @@
       TRAITS.forEach((trait, i) => {
         const startDeg = i * SEG;
         const endDeg = (i + 1) * SEG;
+        const isUsed = chosenTraitIds.has(trait.id);
 
         const path = document.createElementNS(svgNS, 'path');
         path.setAttribute('d', sectorPath(startDeg, endDeg));
-        path.setAttribute('fill', palette[i % palette.length]);
+        path.setAttribute('fill', isUsed ? '#1a1e23' : palette[i % palette.length]);
         path.setAttribute('stroke', '#0e1114');
         path.setAttribute('stroke-width', '1.5');
-        path.style.cursor = 'pointer';
+        path.style.cursor = isUsed ? 'not-allowed' : 'pointer';
         path.style.transition = 'filter 0.2s';
+        path.style.opacity = isUsed ? '0.35' : '1';
         path.dataset.index = i;
 
-        path.addEventListener('mouseenter', () => { path.style.filter = 'brightness(1.4)'; });
-        path.addEventListener('mouseleave', () => { path.style.filter = ''; });
-        path.addEventListener('click', () => onTraitClick(i));
+        if (!isUsed) {
+          path.addEventListener('mouseenter', () => { path.style.filter = 'brightness(1.4)'; });
+          path.addEventListener('mouseleave', () => { path.style.filter = ''; });
+          path.addEventListener('click', () => onTraitClick(i));
+        }
 
         g.appendChild(path);
 
         const midDeg = startDeg + SEG / 2;
         const rot = midDeg - 90;
 
-        // Иконка
         const pIcon = polar(CX, CY, R * 0.72, midDeg);
         const tIcon = document.createElementNS(svgNS, 'text');
         tIcon.setAttribute('x', pIcon.x);
@@ -239,27 +242,26 @@
         tIcon.textContent = trait.icon;
         tIcon.setAttribute('transform', `rotate(${rot} ${pIcon.x} ${pIcon.y})`);
         tIcon.style.pointerEvents = 'none';
+        tIcon.style.opacity = isUsed ? '0.35' : '1';
         g.appendChild(tIcon);
 
-        // Название
         const pName = polar(CX, CY, R * 0.45, midDeg);
         const tName = document.createElementNS(svgNS, 'text');
         tName.setAttribute('x', pName.x);
         tName.setAttribute('y', pName.y);
         tName.setAttribute('text-anchor', 'middle');
         tName.setAttribute('dominant-baseline', 'middle');
-        tName.setAttribute('fill', '#e8e0d0');
+        tName.setAttribute('fill', isUsed ? '#5a5a5a' : '#e8e0d0');
         tName.setAttribute('font-family', 'Inter, Segoe UI, sans-serif');
         tName.setAttribute('font-size', '9');
         tName.setAttribute('font-weight', '600');
         tName.setAttribute('letter-spacing', '0.5');
-        tName.textContent = trait.name.toUpperCase();
+        tName.textContent = isUsed ? '— — —' : trait.name.toUpperCase();
         tName.setAttribute('transform', `rotate(${rot} ${pName.x} ${pName.y})`);
         tName.style.pointerEvents = 'none';
         g.appendChild(tName);
       });
 
-      // Втулка
       const hub = document.createElementNS(svgNS, 'circle');
       hub.setAttribute('cx', CX);
       hub.setAttribute('cy', CY);
@@ -271,16 +273,15 @@
 
       wheel.appendChild(svg);
 
-      // Центральная подпись (HTML-оверлей)
       center.innerHTML = `<span>Выбери черту</span>`;
 
-      // ---- Логика вращения ----
       function onTraitClick(index) {
         if (spinning) return;
-        spinning = true;
-
-        selectedTraitIndex = index;
         const trait = TRAITS[index];
+        if (chosenTraitIds.has(trait.id)) return; // защита от повтора
+
+        spinning = true;
+        selectedTraitIndex = index;
 
         const segCenter = index * SEG + SEG / 2;
         const currentMod = ((wheelRotation % 360) + 360) % 360;
@@ -291,7 +292,6 @@
 
         g.style.transform = `rotate(${wheelRotation}deg)`;
 
-        // Подсветка выбранного сектора
         g.querySelectorAll('path').forEach((p, i) => {
           p.style.filter = i === index ? 'brightness(1.6) drop-shadow(0 0 10px #ffd080)' : '';
         });
@@ -299,8 +299,8 @@
         center.innerHTML = `<span style="color:#ffe0a0;">${trait.icon} ${escapeHtml(trait.name)}</span>`;
 
         setTimeout(() => {
-          // Фиксируем выбор
           chosenTraits.push({ enemy: enemies[currentEnemyIndex], trait });
+          chosenTraitIds.add(trait.id);
           currentEnemyIndex++;
 
           if (currentEnemyIndex < CHOSEN_COUNT) {
@@ -311,7 +311,6 @@
         }, 750);
       }
 
-      // Если ранее уже был поворот — применим
       if (wheelRotation !== 0) {
         g.style.transform = `rotate(${wheelRotation}deg)`;
       }
@@ -320,6 +319,7 @@
     // ---- ШАГ 3: РЕЗУЛЬТАТ ----
     function renderResultStage() {
       step = 'result';
+      spinning = false;
       stage.innerHTML = '';
 
       const title = document.createElement('div');
@@ -327,7 +327,6 @@
       title.textContent = 'Идеальный портрет';
       stage.appendChild(title);
 
-      // Собранный «портрет»
       const portrait = document.createElement('div');
       portrait.className = 'inv-portrait';
       stage.appendChild(portrait);
@@ -346,17 +345,14 @@
         portrait.appendChild(card);
       });
 
-      // Итоговая фраза
       const taunt = document.createElement('div');
       taunt.className = 'inv-taunt';
       taunt.id = 'invTaunt';
       stage.appendChild(taunt);
 
-      // Выбираем случайную фразу
       const randomTaunt = TAUNTS[Math.floor(Math.random() * TAUNTS.length)];
       taunt.textContent = randomTaunt;
 
-      // Кнопки
       const actions = document.createElement('div');
       actions.className = 'inv-actions';
       stage.appendChild(actions);
@@ -374,9 +370,11 @@
       againBtn.addEventListener('click', () => {
         enemies = [];
         chosenTraits = [];
+        chosenTraitIds = new Set();
         currentEnemyIndex = 0;
         wheelRotation = 0;
         selectedTraitIndex = 0;
+        spinning = false;
         renderNamesStage();
       });
 
@@ -389,7 +387,6 @@
       });
     }
 
-    // ---- Утилита: экранирование HTML ----
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -399,10 +396,8 @@
         .replace(/'/g, '&#39;');
     }
 
-    // ---- Старт ----
     renderNamesStage();
 
-    // ---- Очистка ----
     return function cleanup() {
       cleanupFns.forEach(fn => { try { fn(); } catch (e) {} });
       cleanupFns = [];
