@@ -157,6 +157,16 @@
     sinResultLatin.textContent = sin.latin;
     sinResultRu.textContent = sin.ru;
 
+        if (window.Achievements) {
+      window.Achievements.unlock('sin_first');
+      try {
+        let used = JSON.parse(localStorage.getItem('divine_sins_used') || '[]');
+        if (!used.includes(sin.latin)) used.push(sin.latin);
+        localStorage.setItem('divine_sins_used', JSON.stringify(used));
+        if (used.length >= 7) window.Achievements.unlock('sin_all');
+      } catch (e) {}
+    }
+
     const segCenter = index * SEG + SEG / 2;
     const currentMod = ((rotation % 360) + 360) % 360;
     const targetMod = ((360 - segCenter) % 360 + 360) % 360;
