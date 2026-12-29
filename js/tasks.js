@@ -37,9 +37,11 @@
       const li = document.createElement('li');
       li.className = 'task-item' + (task.completed ? ' completed' : '');
 
-      const checkbox = document.createElement('input');
+            const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
       checkbox.className = 'task-check';
+      checkbox.id = `taskCheck${index}`;
+      checkbox.name = `taskDone${index}`;
       checkbox.checked = task.completed;
       checkbox.addEventListener('change', (e) => {
         tasks[index].completed = e.target.checked;
