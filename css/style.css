@@ -9,17 +9,31 @@ body {
   min-height: 100vh;
   padding: 1.5rem;
   color: #ddd8d0;
+  overflow-x: hidden;
+}
+
+/* ===== ДИНАМИЧЕСКИЙ ФОН ===== */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
 }
 
 .divine-machine {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   width: 100%;
-  background: #15181c;
+  background: rgba(21, 24, 28, 0.88);
+  backdrop-filter: blur(4px);
   border: 1px solid #3a3f47;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   border-radius: 2rem;
   padding: 2rem 2rem 2.5rem;
-  position: relative;
   overflow: hidden;
 }
 
@@ -858,7 +872,7 @@ h1 {
   text-transform: uppercase;
 }
 
-/* МОДАЛКИ: ОБЩЕЕ */
+/* МОДАЛКИ */
 .sin-modal, .ach-modal, .conf-modal {
   position: fixed;
   inset: 0;
