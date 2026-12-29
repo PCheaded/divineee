@@ -49,6 +49,7 @@
         lastX = pos.x; lastY = pos.y;
 
         tearCount++;
+                if (window.Achievements) window.Achievements.unlock('ira_tear');
         counter.textContent = tearCount + (tearCount === 1 ? ' разрыв' : ' разрыва');
       }
 
@@ -159,6 +160,7 @@
         if (!text) return;
 
         sendBtn.disabled = true;
+                if (window.Achievements) window.Achievements.unlock('ira_words');
         textarea.disabled = true;
 
         const reply = RESPONSES[Math.floor(Math.random() * RESPONSES.length)];
