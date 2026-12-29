@@ -1577,6 +1577,276 @@ h1 {
   pointer-events: none;
 }
 
+/* ============================================================
+   ДОСТИЖЕНИЯ
+   ============================================================ */
+.ach-btn {
+  margin-top: 0.8rem;
+  width: 100%;
+  background: linear-gradient(145deg, #1c2430, #121820);
+  border-color: #3a5a7a;
+  color: #a8c8e8;
+  letter-spacing: 3px;
+  box-shadow: 0 4px 10px #00000070, inset 0 1px 0 #ffffff0d;
+}
+
+.ach-btn:hover {
+  background: linear-gradient(145deg, #243040, #18202c);
+  border-color: #6a9ac8;
+  color: #d8ecff;
+  box-shadow: 0 0 16px #6a9ac870;
+}
+
+/* Модальное окно */
+.ach-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.ach-modal.open { display: flex; }
+
+.ach-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.85);
+  backdrop-filter: blur(4px);
+  animation: ach-fade-in 0.25s ease;
+}
+
+@keyframes ach-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+.ach-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #101317;
+  border: 1px solid #2a3a4a;
+  border-radius: 1.8rem;
+  padding: 1.6rem 1.5rem 1.8rem;
+  box-shadow: 0 30px 60px #000000cc, inset 0 1px 0 #ffffff0a;
+  animation: ach-pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes ach-pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ach-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  border-bottom: 1px dashed #2a3a4a;
+  padding-bottom: 0.7rem;
+}
+
+.ach-modal-header h3 {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  letter-spacing: 3px;
+  color: #b8d0e8;
+  text-transform: uppercase;
+}
+
+.ach-close {
+  background: none;
+  border: 1px solid #3a4a5a;
+  color: #8aa8c8;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ach-close:hover { background: #1a2630; border-color: #6a9ac8; color: #fff; }
+
+/* Прогресс */
+.ach-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.ach-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: #1a1e23;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px #000;
+}
+
+.ach-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #4a7aa8, #8ac0f0);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px #6a9ac890;
+}
+
+.ach-progress-text {
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: #8aa8c8;
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+/* Список */
+.ach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.ach-list::-webkit-scrollbar { width: 5px; }
+.ach-list::-webkit-scrollbar-track { background: #1a1e23; border-radius: 10px; }
+.ach-list::-webkit-scrollbar-thumb { background: #3a4a5a; border-radius: 10px; }
+
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #14181d;
+  border: 1px solid #242a32;
+  border-radius: 1rem;
+  padding: 0.7rem 0.9rem;
+  transition: 0.2s;
+}
+
+.ach-item.unlocked {
+  background: linear-gradient(145deg, #16202a, #101820);
+  border-color: #3a5a7a;
+  box-shadow: 0 0 14px #3a5a7a40;
+}
+
+.ach-item-icon {
+  font-size: 1.7rem;
+  width: 2.4rem;
+  text-align: center;
+  filter: grayscale(1) brightness(0.5);
+  transition: 0.3s;
+  flex-shrink: 0;
+}
+
+.ach-item.unlocked .ach-item-icon {
+  filter: none;
+  drop-shadow: 0 0 8px #8ac0f0;
+}
+
+.ach-item-body { flex: 1; min-width: 0; }
+
+.ach-item-title {
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: #7a8a9a;
+  margin-bottom: 0.15rem;
+  transition: 0.2s;
+}
+
+.ach-item.unlocked .ach-item-title { color: #d8e8f8; }
+
+.ach-item-desc {
+  font-size: 0.75rem;
+  color: #5a6a7a;
+  line-height: 1.35;
+}
+
+.ach-item.unlocked .ach-item-desc { color: #8aa0b8; }
+
+.ach-item-status {
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  color: #4a5a6a;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.ach-item.unlocked .ach-item-status { color: #8ac0f0; }
+
+/* Всплывающие уведомления */
+.ach-toasts {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.ach-toast {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: linear-gradient(145deg, #16202a, #0e141a);
+  border: 1px solid #4a7aa8;
+  border-radius: 1rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+  box-shadow: 0 10px 30px #000000cc, 0 0 20px #4a7aa860;
+  animation: ach-toast-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  max-width: 280px;
+}
+
+.ach-toast.leaving {
+  animation: ach-toast-out 0.35s ease forwards;
+}
+
+@keyframes ach-toast-in {
+  from { opacity: 0; transform: translateX(40px) scale(0.9); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes ach-toast-out {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to { opacity: 0; transform: translateX(40px) scale(0.9); }
+}
+
+.ach-toast-icon {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 0 8px #8ac0f0);
+}
+
+.ach-toast-body { flex: 1; min-width: 0; }
+
+.ach-toast-label {
+  font-size: 0.62rem;
+  letter-spacing: 2px;
+  color: #6a9ac8;
+  text-transform: uppercase;
+  margin-bottom: 0.1rem;
+}
+
+.ach-toast-title {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #e8f4ff;
+  line-height: 1.25;
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
