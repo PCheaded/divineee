@@ -17,7 +17,7 @@
     { id: 'ace_couch_60',   icon: '🌙', title: 'Вечный диван',           desc: 'Продержаться минуту бездействия на диване' },
     { id: 'tasks_first',    icon: '📜', title: 'Первое дело',            desc: 'Добавить первое дело в список' },
     { id: 'tasks_done',     icon: '✅', title: 'Свершённое дело',        desc: 'Отметить дело выполненным' },
-    { id: 'candle_off',     icon: '💨', title: 'Потушить',               desc: 'Потушить свечу после того, как она горела' }
+    { id: 'candle_off',     icon: '💨', title: 'Потушить',               desc: 'Потушить свечу после того, как она горела' },
   ];
 
   const STORAGE_KEY = 'divine_achievements';
