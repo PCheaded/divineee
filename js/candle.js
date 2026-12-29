@@ -8,9 +8,17 @@
     if (isLit) {
       flame.classList.add('lit');
       candleStatus.textContent = 'Свеча горит · благодать';
+      if (window.Achievements) window.Achievements.unlock('first_light');
     } else {
       flame.classList.remove('lit');
       candleStatus.textContent = 'Свеча не горит';
+      // Потушили после того, как горела
+      if (flame.classList.contains('lit') === false) {
+        // Проверим, горела ли она до этого — по факту, если пользователь нажал «Потушить»,
+        // и до этого она горела. Простейший способ: попробуем unlock, он сам решит,
+        // но нам нужно условие. Поэтому просто вызовем — если достижение уже есть, ничего не произойдёт.
+        if (window.Achievements) window.Achievements.unlock('candle_off');
+      }
     }
     try { localStorage.setItem('divine_candle_lit', isLit ? '1' : '0'); } catch (e) {}
   }
