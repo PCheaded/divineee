@@ -209,6 +209,7 @@
           }
           // Если burn — сжигаем курсор
           if (key === 'burn') {
+                        if (window.Achievements) window.Achievements.unlock('lux_burn');
             document.body.style.cursor = 'none';
             // Создаём «сгорающий» курсор-уголёк
             const ember = document.createElement('div');
@@ -505,6 +506,10 @@
       }
 
       function endGame(reason) {
+                if (window.Achievements) {
+          if (reason === 'death') window.Achievements.unlock('lux_death');
+          if (reason === 'win') window.Achievements.unlock('lux_strong');
+        }
         running = false;
         gameOver = true;
         if (rafId) cancelAnimationFrame(rafId);
