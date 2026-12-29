@@ -2352,6 +2352,24 @@ h1 {
 .scroll.special .scroll-text { color: #e8d0e0; }
 .scroll.special .scroll-text::first-letter { color: #ff7ab8; }
 
+/* Второй свиток */
+.scroll.scroll-second {
+  margin-top: 0.9rem;
+}
+
+/* Свиток Теодора — особый тёпло-фиолетовый оттенок (сын Сошедшей) */
+.scroll.theodore .scroll-body {
+  background: linear-gradient(180deg, #201a2a 0%, #16101e 100%);
+  color: #e8d8f0;
+  border-left-color: #6a4a8a;
+  border-right-color: #6a4a8a;
+  box-shadow: inset 0 0 30px #00000090, inset 0 0 12px #a07ad830;
+}
+.scroll.theodore .scroll-chapter { color: #a07ad8; }
+.scroll.theodore .scroll-title { color: #e8d0ff; text-shadow: 0 0 12px #a07ad880; }
+.scroll.theodore .scroll-text { color: #e0d0f0; }
+.scroll.theodore .scroll-text::first-letter { color: #d8a8f0; }
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
