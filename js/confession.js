@@ -52,13 +52,14 @@
   const LATIN_LINES = {
     default: 'Confiteor Deo omnipotenti · Quia peccavi nimis · Mea culpa · Mea maxima culpa · Kyrie eleison · Christe eleison · Amen · ',
     god: 'Domine Deus · Pater caelestis · Peccavi tibi · Miserere mei · Secundum magnam misericordiam tuam · Amen · ',
-    iris: 'In nomine Patris et Filii et Spiritus Sancti · Spiritus Sanctus · Mater dolorosa · Via tenebrosa · Lux in tenebris · Amen · '
+    iris: 'In nomine Patris et Filii et Spiritus Sancti · Spiritus Sanctus · Mater dolorosa · Via tenebrosa · Lux in tenebris · Amen · ',
+    theodore: 'Filius Descendentis · Theodorus · Miserere mei · Peccavi · In tenebris lux · Amen · '
   };
 
   let stage = 'name';
   let targetName = '';
   let reasonText = '';
-  let mode = 'default';
+  let mode = 'default'; // default | god | iris | theodore
   let chosenSin = null;
 
   let prayerInterval = null;
@@ -68,11 +69,20 @@
 
   let audio = null;
 
+  // Ирина / Сошедшая
   const IRIS_REGEX = /(?:^|[^а-яёa-z])(ир(?:а|ина|инка|ишка|очка|очк|уля|уль|ка|ы|е|у|ой|ин|ам|ами|ах)?|сошедш(?:ая|ей|ую|ею|аяся|ейся))(?=$|[^а-яёa-z])/giu;
+
+  // Теодор / Феодор / сын Сошедшей
+  const THEODORE_REGEX = /(?:^|[^а-яёa-z])(теодор|феодор|теодора|теодору|теодором|феодора|феодору|феодором|сын\s+сошедшей|сына\s+сошедшей|сыну\s+сошедшей|сыном\s+сошедшей)(?=$|[^а-яёa-z])/giu;
 
   function isIrisName(name) {
     IRIS_REGEX.lastIndex = 0;
     return !!name.match(IRIS_REGEX);
+  }
+
+  function isTheodoreName(name) {
+    THEODORE_REGEX.lastIndex = 0;
+    return !!name.match(THEODORE_REGEX);
   }
 
   function isGodName(name) {
@@ -201,7 +211,7 @@
     stepPrayer.style.display = 'none';
     confDialog.style.display = 'none';
 
-    confScene.classList.remove('iris-mode');
+    confScene.classList.remove('iris-mode', 'theodore-mode');
     confPentagram.classList.remove('active');
     confPentagram.innerHTML = '';
 
@@ -222,6 +232,15 @@
     if (isIrisName(name)) {
       mode = 'iris';
       startDialog();
+      return;
+    }
+
+    if (isTheodoreName(name)) {
+      mode = 'theodore';
+      stepName.style.display = 'none';
+      stepWheel.style.display = 'block';
+      confWheelLabel.textContent = 'Какой грех ты хочешь закрыть перед Теодором?';
+      buildWheel();
       return;
     }
 
@@ -441,8 +460,19 @@
 
     const isIris = mode === 'iris';
     const isGod = mode === 'god';
+    const isTheodore = mode === 'theodore';
 
-    if (isIris) {
+    confScene.classList.remove('iris-mode', 'theodore-mode');
+
+    if (isTheodore) {
+      confScene.classList.add('iris-mode', 'theodore-mode');
+      if (confPentagram) {
+        buildPentagram();
+        confPentagram.classList.add('active');
+      }
+      startMarquee(LATIN_LINES.theodore);
+      confPrayerLabel.textContent = 'Молитва Теодору · хор · тишина';
+    } else if (isIris) {
       confScene.classList.add('iris-mode');
       if (confPentagram) {
         buildPentagram();
@@ -451,7 +481,6 @@
       startMarquee(LATIN_LINES.iris);
       confPrayerLabel.textContent = 'Молитва Сошедшей · хор · тишина';
     } else if (isGod) {
-      confScene.classList.remove('iris-mode');
       if (confPentagram) {
         confPentagram.classList.remove('active');
         confPentagram.innerHTML = '';
@@ -459,7 +488,6 @@
       startMarquee(LATIN_LINES.god);
       confPrayerLabel.textContent = 'Молитва Господу · хор · тишина';
     } else {
-      confScene.classList.remove('iris-mode');
       if (confPentagram) {
         confPentagram.classList.remove('active');
         confPentagram.innerHTML = '';
@@ -469,7 +497,10 @@
     }
 
     let textParts = [];
-    if (isIris) {
+    if (isTheodore) {
+      textParts.push('О Теодор, сын Сошедшей, услышь меня.');
+      textParts.push(`Я пришёл к тебе с именем «${targetName}».`);
+    } else if (isIris) {
       textParts.push('О Сошедшая, услышь меня.');
       textParts.push(`Я пришёл к тебе с именем «${targetName}».`);
     } else if (isGod) {
