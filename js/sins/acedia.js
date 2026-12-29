@@ -99,6 +99,7 @@
         }
 
         pressCount++;
+                if (window.Achievements && pressCount >= 20) window.Achievements.unlock('ace_alarm_20');
         alarmBtn.classList.add('pressed');
         setTimeout(() => alarmBtn.classList.remove('pressed'), 120);
         updateInfo();
@@ -145,6 +146,7 @@
           if (ringElapsed >= RING_DURATION) {
             // Проигрыш
             endGame();
+                    if (window.Achievements) window.Achievements.unlock('ace_alarm');
             return;
           }
         }
@@ -287,6 +289,10 @@
         // Таймер бездействия
         if (!gameOver) {
           idleTime = (now - idleStart) / 1000;
+                  if (window.Achievements) {
+          if (idleTime >= 10) window.Achievements.unlock('ace_couch_10');
+          if (idleTime >= 60) window.Achievements.unlock('ace_couch_60');
+        }
           idleVal.textContent = idleTime.toFixed(1);
           if (idleTime > bestTime) {
             bestTime = idleTime;
