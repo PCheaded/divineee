@@ -19,6 +19,7 @@
     stage.className = 'game-stage';
     container.appendChild(stage);
 
+    // ---- Вариант 1: рвать бумагу ----
     function buildTearStage() {
       stage.innerHTML = '';
 
@@ -49,8 +50,8 @@
         lastX = pos.x; lastY = pos.y;
 
         tearCount++;
-                if (window.Achievements) window.Achievements.unlock('ira_tear');
         counter.textContent = tearCount + (tearCount === 1 ? ' разрыв' : ' разрыва');
+        if (window.Achievements) window.Achievements.unlock('ira_tear');
       }
 
       function moveDraw(e) {
@@ -114,6 +115,7 @@
       });
     }
 
+    // ---- Вариант 2: выплеснуть слова ----
     function buildWordsStage() {
       stage.innerHTML = '';
 
@@ -141,6 +143,7 @@
       stage.appendChild(response);
 
       const responseText = response.querySelector('#rageResponseText');
+      const responseSub = response.querySelector('.rage-response-sub');
 
       const RESPONSES = [
         'Я тебя услышал.',
@@ -155,21 +158,54 @@
         'Тьма не вечна. Свет вернётся.'
       ];
 
+      // Особые ответы, если в тексте есть Ирина / Ира
+      const CREATOR_RESPONSES = [
+        'Обижаешься на саму создательницу?',
+        'Ирина? Ту, что собрала этот храм из кода и пыли?',
+        'На создательницу? Смело. Она всё видит.',
+        'Ты злишься на ту, кто дала тебе этот мир. Забавно.',
+        'Ира слышит. И, кажется, ей всё равно.',
+        'Обида на создательницу — это тоже молитва. Только тёмная.',
+        'Она вложила в тебя искру. Ты выбрал пламя.'
+      ];
+
+      // Регулярка: Ирина, Ира, Ир, Ирочка, Иришка и т.п.
+      // \b — граница слова, чтобы не ловить «мир», «пир» и т.д.
+      const NAME_REGEX = /\bир(?:а|ина|инка|ишка|очка|очк|уля|уль|ка|ы|е|у|ой|е|ам)?\b/gi;
+
+      function containsCreatorName(text) {
+        return NAME_REGEX.test(text);
+      }
+
       sendBtn.addEventListener('click', () => {
         const text = textarea.value.trim();
         if (!text) return;
 
         sendBtn.disabled = true;
-                if (window.Achievements) window.Achievements.unlock('ira_words');
         textarea.disabled = true;
 
-        const reply = RESPONSES[Math.floor(Math.random() * RESPONSES.length)];
-        responseText.textContent = reply;
+        const isCreator = containsCreatorName(text);
+
+        if (isCreator) {
+          const reply = CREATOR_RESPONSES[Math.floor(Math.random() * CREATOR_RESPONSES.length)];
+          responseText.textContent = reply;
+          responseSub.textContent = 'Пламя услышало имя';
+          response.classList.add('creator');
+          // Особое достижение
+          if (window.Achievements) window.Achievements.unlock('ira_creator');
+        } else {
+          const reply = RESPONSES[Math.floor(Math.random() * RESPONSES.length)];
+          responseText.textContent = reply;
+          responseSub.textContent = 'Пламя приняло твой гнев';
+          response.classList.remove('creator');
+          if (window.Achievements) window.Achievements.unlock('ira_words');
+        }
 
         response.classList.add('active');
 
         setTimeout(() => {
           response.classList.remove('active');
+          response.classList.remove('creator');
           textarea.value = '';
           textarea.disabled = false;
           sendBtn.disabled = false;
