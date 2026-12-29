@@ -18,6 +18,7 @@
     { id: 'tasks_first',    icon: '📜', title: 'Первое дело',            desc: 'Добавить первое дело в список' },
     { id: 'tasks_done',     icon: '✅', title: 'Свершённое дело',        desc: 'Отметить дело выполненным' },
     { id: 'candle_off',     icon: '💨', title: 'Потушить',               desc: 'Потушить свечу после того, как она горела' }
+        { id: 'ira_creator',    icon: '🎭', title: 'Обида на создательницу',  desc: 'Гнев, направленный в правильное русло.' },
   ];
 
   const STORAGE_KEY = 'divine_achievements';
