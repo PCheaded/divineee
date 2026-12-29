@@ -69,10 +69,8 @@
 
   let audio = null;
 
-  // Ирина / Сошедшая
+  // ---- Регулярки ----
   const IRIS_REGEX = /(?:^|[^а-яёa-z])(ир(?:а|ина|инка|ишка|очка|очк|уля|уль|ка|ы|е|у|ой|ин|ам|ами|ах)?|сошедш(?:ая|ей|ую|ею|аяся|ейся))(?=$|[^а-яёa-z])/giu;
-
-  // Теодор / Феодор / сын Сошедшей
   const THEODORE_REGEX = /(?:^|[^а-яёa-z])(теодор|феодор|теодора|теодору|теодором|феодора|феодору|феодором|сын\s+сошедшей|сына\s+сошедшей|сыну\s+сошедшей|сыном\s+сошедшей)(?=$|[^а-яёa-z])/giu;
 
   function isIrisName(name) {
@@ -231,16 +229,13 @@
 
     if (isIrisName(name)) {
       mode = 'iris';
-      startDialog();
+      startIrisDialog();
       return;
     }
 
     if (isTheodoreName(name)) {
       mode = 'theodore';
-      stepName.style.display = 'none';
-      stepWheel.style.display = 'block';
-      confWheelLabel.textContent = 'Какой грех ты хочешь закрыть перед Теодором?';
-      buildWheel();
+      startTheodoreDialog();
       return;
     }
 
@@ -413,7 +408,10 @@
     confWheel.appendChild(svg);
   }
 
-  function startDialog() {
+  // ============================================================
+  // ДИАЛОГ СОШЕДШЕЙ
+  // ============================================================
+  function startIrisDialog() {
     stage = 'dialog';
     stepName.style.display = 'none';
     confDialog.style.display = 'block';
@@ -432,12 +430,12 @@
       const btn = document.createElement('button');
       btn.className = 'conf-dialog-choice';
       btn.textContent = c.text;
-      btn.addEventListener('click', () => showDialog2());
+      btn.addEventListener('click', () => showIrisDialog2());
       confDialogChoices.appendChild(btn);
     });
   }
 
-  function showDialog2() {
+  function showIrisDialog2() {
     confDialogLine.textContent = 'Хорошо. Я слышу тебя. Выбери, что ты хочешь закрыть — и я приму твою молитву.';
     confDialogChoices.innerHTML = '';
 
@@ -453,6 +451,52 @@
     confDialogChoices.appendChild(btn);
   }
 
+  // ============================================================
+  // ДИАЛОГ ТЕОДОРА (стоический, сдержанный)
+  // ============================================================
+  function startTheodoreDialog() {
+    stage = 'dialog';
+    stepName.style.display = 'none';
+    confDialog.style.display = 'block';
+
+    confDialogSpeaker.textContent = 'Теодор';
+    confDialogLine.textContent = 'Говори. Я не сужу и не утешаю — я слушаю.';
+    confDialogChoices.innerHTML = '';
+
+    const choices = [
+      { text: '«Я пришёл вымолить свой грех»' },
+      { text: '«Я не знаю, с чего начать»' },
+      { text: '«Я просто хочу, чтобы кто-то услышал»' }
+    ];
+
+    choices.forEach(c => {
+      const btn = document.createElement('button');
+      btn.className = 'conf-dialog-choice';
+      btn.textContent = c.text;
+      btn.addEventListener('click', () => showTheodoreDialog2());
+      confDialogChoices.appendChild(btn);
+    });
+  }
+
+  function showTheodoreDialog2() {
+    confDialogLine.textContent = 'Выбор за тобой. Назови грех, который хочешь закрыть, — и я приму твою молитву. Без лишних слов.';
+    confDialogChoices.innerHTML = '';
+
+    const btn = document.createElement('button');
+    btn.className = 'conf-dialog-choice';
+    btn.textContent = 'Назвать грех →';
+    btn.addEventListener('click', () => {
+      confDialog.style.display = 'none';
+      stepWheel.style.display = 'block';
+      confWheelLabel.textContent = 'Какой грех ты хочешь закрыть перед Теодором?';
+      buildWheel();
+    });
+    confDialogChoices.appendChild(btn);
+  }
+
+  // ============================================================
+  // МОЛИТВА
+  // ============================================================
   function startPrayer() {
     stage = 'prayer';
     stepWheel.style.display = 'none';
