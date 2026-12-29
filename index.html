@@ -53,6 +53,7 @@
         
         <button class="btn sin-btn" id="sinBtn">Грешить</button>
       <button class="btn ach-btn" id="achBtn">Достижения</button>
+                <button class="btn conf-btn" id="confBtn">Вымолвить грехи</button>
       </div>
 
       <!-- Правая панель -->
@@ -149,6 +150,79 @@
         </div>
         <div class="ach-list" id="achList"></div>
       </div>
+          <!-- Модальное окно: вымаливание грехов -->
+    <div class="conf-modal" id="confModal" aria-hidden="true">
+      <div class="conf-modal-backdrop" id="confBackdrop"></div>
+      <div class="conf-modal-content">
+        <div class="conf-modal-header">
+          <h3>🕯️ Вымолвить грехи</h3>
+          <button class="conf-close" id="confClose" aria-label="Закрыть">✕</button>
+        </div>
+
+        <!-- Сцена с крестом и свечами -->
+        <div class="conf-scene" id="confScene">
+          <div class="conf-pentagram" id="confPentagram"></div>
+          <div class="conf-cross">
+            <div class="conf-cross-vertical"></div>
+            <div class="conf-cross-horizontal"></div>
+          </div>
+          <div class="conf-candles">
+            <div class="conf-candle c1"><div class="conf-flame"></div><div class="conf-wax"></div></div>
+            <div class="conf-candle c2"><div class="conf-flame"></div><div class="conf-wax"></div></div>
+            <div class="conf-candle c3"><div class="conf-flame"></div><div class="conf-wax"></div></div>
+            <div class="conf-candle c4"><div class="conf-flame"></div><div class="conf-wax"></div></div>
+          </div>
+        </div>
+
+        <!-- Бегущие строки на латыни -->
+        <div class="conf-marquee" id="confMarquee">
+          <div class="conf-marquee-track" id="confMarqueeTrack">
+            <span class="conf-marquee-text" id="confMarqueeText"></span>
+          </div>
+        </div>
+
+        <!-- Шаг 1: имя -->
+        <div class="conf-step" id="confStepName">
+          <div class="conf-label">Перед кем ты хочешь извиниться?</div>
+          <input type="text" class="conf-input" id="confNameInput" name="confName" placeholder="Имя..." maxlength="40" autocomplete="off">
+          <button class="conf-btn" id="confNameNext">Дальше →</button>
+          <div class="conf-error" id="confNameError"></div>
+        </div>
+
+        <!-- Шаг 2: за что -->
+        <div class="conf-step" id="confStepReason" style="display:none;">
+          <div class="conf-label" id="confReasonLabel">За что ты извиняешься?</div>
+          <textarea class="conf-textarea" id="confReasonInput" name="confReason" placeholder="Опиши свой поступок..." maxlength="500"></textarea>
+          <button class="conf-btn" id="confReasonNext">Дальше →</button>
+          <div class="conf-error" id="confReasonError"></div>
+        </div>
+
+        <!-- Шаг 3: колесо грехов (для Бога / Ирины) -->
+        <div class="conf-step" id="confStepWheel" style="display:none;">
+          <div class="conf-label" id="confWheelLabel">Какой грех ты хочешь закрыть?</div>
+          <div class="conf-wheel-wrap">
+            <div class="conf-wheel-pointer"></div>
+            <div class="conf-wheel" id="confWheel"></div>
+          </div>
+          <div class="conf-wheel-result" id="confWheelResult"></div>
+        </div>
+
+        <!-- Шаг 4: молитва -->
+        <div class="conf-step" id="confStepPrayer" style="display:none;">
+          <div class="conf-prayer-timer" id="confPrayerTimer">01:00</div>
+          <div class="conf-prayer-label" id="confPrayerLabel">Молитва · хор · тишина</div>
+          <div class="conf-prayer-text" id="confPrayerText"></div>
+          <button class="conf-stop-btn" id="confStopBtn">Прервать</button>
+        </div>
+
+        <!-- Особый диалог для Ирины/Сошедшей -->
+        <div class="conf-dialog" id="confDialog" style="display:none;">
+          <div class="conf-dialog-speaker" id="confDialogSpeaker">Сошедшая</div>
+          <div class="conf-dialog-line" id="confDialogLine"></div>
+          <div class="conf-dialog-choices" id="confDialogChoices"></div>
+        </div>
+      </div>
+    </div>
     </div>
 
     <!-- Контейнер для всплывающих уведомлений -->
@@ -201,6 +275,7 @@
   <script src="js/sins/ira.js"></script>
   <script src="js/sins/luxuria.js"></script>
   <script src="js/sins/acedia.js"></script>
+    <script src="js/confession.js"></script>
     <script src="js/sins/invidia.js"></script>
     <script src="js/achievements.js"></script>
 </body>
