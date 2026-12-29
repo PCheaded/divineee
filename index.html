@@ -125,9 +125,8 @@
             <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
           </div>
           <div class="days-grid" id="daysGrid"></div>
-                   <div class="days-grid" id="daysGrid"></div>
 
-          <!-- Свиток с житием выбранного дня -->
+          <!-- Свиток 1 -->
           <div class="scroll" id="dayScroll" style="display:none;">
             <div class="scroll-top"></div>
             <div class="scroll-body">
@@ -136,7 +135,18 @@
               <div class="scroll-text" id="scrollText"></div>
             </div>
             <div class="scroll-bottom"></div>
-          </div> 
+          </div>
+
+          <!-- Свиток 2 (для дней с двумя праздниками, например 2 февраля) -->
+          <div class="scroll scroll-second" id="dayScroll2" style="display:none;">
+            <div class="scroll-top"></div>
+            <div class="scroll-body">
+              <div class="scroll-chapter" id="scrollChapter2"></div>
+              <div class="scroll-title" id="scrollTitle2"></div>
+              <div class="scroll-text" id="scrollText2"></div>
+            </div>
+            <div class="scroll-bottom"></div>
+          </div>
         </div>
 
         <!-- Дела -->
