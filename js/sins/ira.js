@@ -123,8 +123,10 @@
       wrap.className = 'rage-input-wrap';
       stage.appendChild(wrap);
 
-      const textarea = document.createElement('textarea');
+           const textarea = document.createElement('textarea');
       textarea.className = 'rage-textarea';
+      textarea.id = 'rageTextarea';
+      textarea.name = 'rageWords';
       textarea.placeholder = 'Напишите всё, что чувствуете. Никто не осудит...';
       wrap.appendChild(textarea);
 
