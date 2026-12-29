@@ -248,6 +248,17 @@
     prayerActive = true;
     prayerStartTime = Date.now();
 
+        if (window.Achievements) {
+      window.Achievements.unlock('prayer_first');
+      // Отслеживаем, какие молитвы уже были
+      try {
+        let used = JSON.parse(localStorage.getItem('divine_prayers_used') || '[]');
+        if (!used.includes(type)) used.push(type);
+        localStorage.setItem('divine_prayers_used', JSON.stringify(used));
+        if (used.length >= 3) window.Achievements.unlock('prayer_all');
+      } catch (e) {}
+    }
+
     prayerTimer.classList.add('active');
     prayerGears.classList.add('active');
     if (volumeControl) volumeControl.classList.add('active');
