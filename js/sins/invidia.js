@@ -77,9 +77,11 @@
       stage.appendChild(inputs);
 
       for (let i = 0; i < CHOSEN_COUNT; i++) {
-        const inp = document.createElement('input');
+               const inp = document.createElement('input');
         inp.type = 'text';
         inp.className = 'inv-input';
+        inp.id = `invEnemyName${i + 1}`;
+        inp.name = `enemy${i + 1}`;
         inp.placeholder = `Имя врага №${i + 1}`;
         inp.maxLength = 30;
         inputs.appendChild(inp);
