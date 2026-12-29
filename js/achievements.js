@@ -1,5 +1,4 @@
 (function() {
-  // Список всех достижений
   const ACHIEVEMENTS = [
     { id: 'first_light',    icon: '🕯️', title: 'Первый огонь',          desc: 'Зажечь свечу в храме впервые' },
     { id: 'prayer_first',   icon: '🙏', title: 'Первая молитва',         desc: 'Начать любую молитву' },
@@ -8,7 +7,7 @@
     { id: 'sin_all',        icon: '😈', title: 'Семь смертных',          desc: 'Выбрать все семь грехов' },
     { id: 'ira_tear',       icon: '📄', title: 'Разорванный гнев',       desc: 'Порвать бумагу в мини-игре «Гнев»' },
     { id: 'ira_words',      icon: '🔥', title: 'Слова в пламя',          desc: 'Отправить мысли в пламя в мини-игре «Гнев»' },
-    { id: 'ira_creator',    icon: '🎭', title: 'Обида на создательницу',  desc: 'Гнев, направленный в правильное русло.' },
+    { id: 'ira_creator',    icon: '🎭', title: 'Обида на создательницу', desc: 'Гнев, направленный в правильное русло.' },
     { id: 'lux_burn',       icon: '💔', title: 'Сожжённый курсор',       desc: 'Дойти до финала «Пламя сожгло твой курсор»' },
     { id: 'lux_strong',     icon: '🛡️', title: 'Сильнее, но скучнее',    desc: 'Продержаться минуту в шутере с сердцами' },
     { id: 'lux_death',      icon: '💘', title: 'Поддался похоти',        desc: 'Проиграть в шутере с сердцами' },
@@ -22,9 +21,8 @@
   ];
 
   const STORAGE_KEY = 'divine_achievements';
-  let unlocked = {};   // { id: true }
+  let unlocked = {};
 
-  // Загрузка
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) unlocked = JSON.parse(saved) || {};
@@ -34,14 +32,12 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(unlocked)); } catch (e) {}
   }
 
-  // DOM-элементы (могут отсутствовать, если модалка ещё не в DOM — проверим при использовании)
   function getModal() { return document.getElementById('achModal'); }
   function getList() { return document.getElementById('achList'); }
   function getProgressFill() { return document.getElementById('achProgressFill'); }
   function getProgressText() { return document.getElementById('achProgressText'); }
   function getToasts() { return document.getElementById('achToasts'); }
 
-  // Отрисовка списка
   function renderList() {
     const list = getList();
     if (!list) return;
@@ -62,7 +58,6 @@
       list.appendChild(item);
     });
 
-    // Прогресс
     const total = ACHIEVEMENTS.length;
     const done = ACHIEVEMENTS.filter(a => unlocked[a.id]).length;
     const fill = getProgressFill();
@@ -71,7 +66,6 @@
     if (text) text.textContent = `${done} / ${total}`;
   }
 
-  // Показать тост
   function showToast(ach) {
     const container = getToasts();
     if (!container) return;
@@ -87,7 +81,6 @@
     `;
     container.appendChild(toast);
 
-    // Автоскрытие через 4 секунды
     setTimeout(() => {
       toast.classList.add('leaving');
       setTimeout(() => {
@@ -96,9 +89,8 @@
     }, 4000);
   }
 
-  // Разблокировать достижение
   function unlock(id) {
-    if (unlocked[id]) return false; // уже открыто
+    if (unlocked[id]) return false;
     const ach = ACHIEVEMENTS.find(a => a.id === id);
     if (!ach) {
       console.warn('[Achievements] Неизвестное достижение:', id);
@@ -107,7 +99,7 @@
     unlocked[id] = true;
     save();
     showToast(ach);
-    renderList(); // обновим, если модалка открыта
+    renderList();
     return true;
   }
 
@@ -130,7 +122,6 @@
     document.body.style.overflow = '';
   }
 
-  // Инициализация после загрузки DOM
   function init() {
     const btn = document.getElementById('achBtn');
     const modal = getModal();
@@ -148,7 +139,6 @@
     renderList();
   }
 
-  // Публичный API
   window.Achievements = {
     unlock,
     isUnlocked,
