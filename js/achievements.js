@@ -1,23 +1,23 @@
 (function() {
   const ACHIEVEMENTS = [
-    { id: 'first_light',    title: 'Первый огонь',          desc: 'Зажечь свечу в храме впервые',                disc: '#c9a860' },
-    { id: 'prayer_first',   title: 'Первая молитва',         desc: 'Начать любую молитву',                        disc: '#8ac0f0' },
-    { id: 'prayer_all',     title: 'Триединая молитва',      desc: 'Помолиться всем трём способами',              disc: '#d8a8f0' },
-    { id: 'sin_first',      title: 'Первый грех',            desc: 'Выбрать любой грех на колесе',                disc: '#d85a5a' },
-    { id: 'sin_all',        title: 'Семь смертных',          desc: 'Выбрать все семь грехов',                     disc: '#b05ad8' },
-    { id: 'ira_tear',       title: 'Разорванный гнев',       desc: 'Порвать бумагу в мини-игре «Гнев»',           disc: '#e0a060' },
-    { id: 'ira_words',      title: 'Слова в пламя',          desc: 'Отправить мысли в пламя в мини-игре «Гнев»',  disc: '#ff7a3a' },
-    { id: 'ira_creator',    title: 'Обида на создательницу', desc: 'Гнев, направленный в правильное русло.',      disc: '#ff5aa0' },
-    { id: 'lux_burn',       title: 'Сожжённый курсор',       desc: 'Дойти до финала «Пламя сожгло твой курсор»',  disc: '#ff7ab8' },
-    { id: 'lux_strong',     title: 'Сильнее, но скучнее',    desc: 'Продержаться минуту в шутере с сердцами',     disc: '#c8a8ff' },
-    { id: 'lux_death',      title: 'Поддался похоти',        desc: 'Проиграть в шутере с сердцами',                disc: '#c83c7a' },
-    { id: 'ace_alarm',      title: 'Проспал',                desc: 'Пропустить тревогу будильника',               disc: '#b8a8c8' },
-    { id: 'ace_alarm_20',   title: 'Двадцать нажатий',       desc: 'Нажать будильник 20 раз за игру',             disc: '#8a8ac8' },
-    { id: 'ace_couch_10',   title: 'Десять секунд покоя',    desc: 'Продержаться 10 секунд бездействия на диване', disc: '#a07ad8' },
-    { id: 'ace_couch_60',   title: 'Вечный диван',           desc: 'Продержаться минуту бездействия на диване',    disc: '#5a5ad8' },
-    { id: 'tasks_first',    title: 'Первое дело',            desc: 'Добавить первое дело в список',               disc: '#c9b88f' },
-    { id: 'tasks_done',     title: 'Свершённое дело',        desc: 'Отметить дело выполненным',                   disc: '#7ac8a0' },
-    { id: 'candle_off',     title: 'Потушить',               desc: 'Потушить свечу после того, как она горела',    disc: '#a8a8c8' }
+    { id: 'first_light',    title: 'Первый огонь',          desc: 'Зажечь свечу в храме впервые',                disc: '#c9a860', audio: 'music/achiv/Boiler_Room_A_Go-Go_2.mp3' },
+    { id: 'prayer_first',   title: 'Первая молитва',         desc: 'Начать любую молитву',                        disc: '#8ac0f0', audio: 'music/achiv/Cassio_Peia.mp3' },
+    { id: 'prayer_all',     title: 'Триединая молитва',      desc: 'Помолиться всем трём способами',              disc: '#d8a8f0', audio: 'music/achiv/MRLS.mp3' },
+    { id: 'sin_first',      title: 'Первый грех',            desc: 'Выбрать любой грех на колесе',                disc: '#d85a5a', audio: 'music/achiv/Little_Weirdo.mp3' },
+    { id: 'sin_all',        title: 'Семь смертных',          desc: 'Выбрать все семь грехов',                     disc: '#b05ad8', audio: 'music/achiv/The_Lady_Lies_Satisfied.mp3' },
+    { id: 'ira_tear',       title: 'Разорванный гнев',       desc: 'Порвать бумагу в мини-игре «Гнев»',           disc: '#e0a060', audio: 'music/achiv/Upsidedown_Stars_2007.mp3' },
+    { id: 'ira_words',      title: 'Слова в пламя',          desc: 'Отправить мысли в пламя в мини-игре «Гнев»',  disc: '#ff7a3a', audio: 'music/achiv/Boiler_Room_A_Go-Go_2.mp3' },
+    { id: 'ira_creator',    title: 'Обида на создательницу', desc: 'Гнев, направленный в правильное русло.',      disc: '#ff5aa0', audio: 'music/achiv/Cassio_Peia.mp3' },
+    { id: 'lux_burn',       title: 'Сожжённый курсор',       desc: 'Дойти до финала «Пламя сожгло твой курсор»',  disc: '#ff7ab8', audio: 'music/achiv/MRLS.mp3' },
+    { id: 'lux_strong',     title: 'Сильнее, но скучнее',    desc: 'Продержаться минуту в шутере с сердцами',     disc: '#c8a8ff', audio: 'music/achiv/Little_Weirdo.mp3' },
+    { id: 'lux_death',      title: 'Поддался похоти',        desc: 'Проиграть в шутере с сердцами',                disc: '#c83c7a', audio: 'music/achiv/The_Lady_Lies_Satisfied.mp3' },
+    { id: 'ace_alarm',      title: 'Проспал',                desc: 'Пропустить тревогу будильника',               disc: '#b8a8c8', audio: 'music/achiv/Upsidedown_Stars_2007.mp3' },
+    { id: 'ace_alarm_20',   title: 'Двадцать нажатий',       desc: 'Нажать будильник 20 раз за игру',             disc: '#8a8ac8', audio: 'music/achiv/Boiler_Room_A_Go-Go_2.mp3' },
+    { id: 'ace_couch_10',   title: 'Десять секунд покоя',    desc: 'Продержаться 10 секунд бездействия на диване', disc: '#a07ad8', audio: 'music/achiv/Cassio_Peia.mp3' },
+    { id: 'ace_couch_60',   title: 'Вечный диван',           desc: 'Продержаться минуту бездействия на диване',    disc: '#5a5ad8', audio: 'music/achiv/MRLS.mp3' },
+    { id: 'tasks_first',    title: 'Первое дело',            desc: 'Добавить первое дело в список',               disc: '#c9b88f', audio: 'music/achiv/Little_Weirdo.mp3' },
+    { id: 'tasks_done',     title: 'Свершённое дело',        desc: 'Отметить дело выполненным',                   disc: '#7ac8a0', audio: 'music/achiv/The_Lady_Lies_Satisfied.mp3' },
+    { id: 'candle_off',     title: 'Потушить',               desc: 'Потушить свечу после того, как она горела',    disc: '#a8a8c8', audio: 'music/achiv/Upsidedown_Stars_2007.mp3' }
   ];
 
   const STORAGE_KEY = 'divine_achievements';
@@ -27,7 +27,7 @@
     if (saved) unlocked = JSON.parse(saved) || {};
   } catch (e) { unlocked = {}; }
 
-  let selectedId = null; // выбранное достижение в списке
+  let selectedId = null;
   let isPlaying = false;
 
   function save() {
@@ -79,6 +79,36 @@
     if (text) text.textContent = `${done} / ${total}`;
   }
 
+  // ---- Аудио для пластинок ----
+  function getPlayerAudio() { return $('achPlayerAudio'); }
+
+  function stopAchAudio() {
+    const a = getPlayerAudio();
+    if (!a) return;
+    try { a.pause(); a.currentTime = 0; } catch (e) {}
+  }
+
+  function playAchAudio(ach) {
+    const a = getPlayerAudio();
+    if (!a || !ach || !ach.audio) return;
+
+    // Если включена громкость из AudioManager — берём её
+    let vol = 0.7;
+    if (window.AudioManager) {
+      vol = window.AudioManager.getVolume();
+    }
+
+    try {
+      a.pause();
+      a.src = ach.audio;
+      a.currentTime = 0;
+      a.volume = vol;
+      a.loop = false;
+      const p = a.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
+  }
+
   // Выбор достижения — обновляет проигрыватель
   function selectAchievement(id) {
     const ach = ACHIEVEMENTS.find(a => a.id === id);
@@ -95,13 +125,20 @@
       disc.style.setProperty('--disc-color', ach.disc || '#c9a860');
       disc.classList.toggle('empty', !isUnlocked);
       disc.style.animationDuration = isUnlocked ? '7s' : '0s';
+      disc.style.animationPlayState = 'running';
     }
     if (caption) {
       caption.textContent = unlocked[id] ? ach.title : ach.title + ' · закрыто';
     }
     if (tonearm) tonearm.classList.add('playing');
 
-    // обновим подсветку в списке
+    // Аудио только для открытых достижений
+    if (unlocked[id]) {
+      playAchAudio(ach);
+    } else {
+      stopAchAudio();
+    }
+
     document.querySelectorAll('.ach-item').forEach(el => {
       el.classList.toggle('active', el.dataset.id === id);
     });
@@ -111,6 +148,7 @@
     isPlaying = false;
     const tonearm = $('achTonearm');
     if (tonearm) tonearm.classList.remove('playing');
+    stopAchAudio();
   }
 
   function showToast(ach) {
@@ -160,7 +198,6 @@
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    // если было выбрано — обновим проигрыватель
     if (selectedId) selectAchievement(selectedId);
   }
 
@@ -187,16 +224,28 @@
 
     if (playBtn) {
       playBtn.addEventListener('click', () => {
-        if (selectedId) {
-          isPlaying = true;
-          const disc = $('achPlayerDisc');
-          const tonearm = $('achTonearm');
-          if (disc && !unlocked[selectedId]) return;
-          if (disc) disc.style.animationPlayState = 'running';
-          if (tonearm) tonearm.classList.add('playing');
+        if (!selectedId) return;
+        const ach = ACHIEVEMENTS.find(a => a.id === selectedId);
+        if (!ach || !unlocked[selectedId]) return;
+
+        isPlaying = true;
+        const disc = $('achPlayerDisc');
+        const tonearm = $('achTonearm');
+        if (disc) disc.style.animationPlayState = 'running';
+        if (tonearm) tonearm.classList.add('playing');
+
+        const a = getPlayerAudio();
+        if (a) {
+          try {
+            a.currentTime = 0;
+            a.volume = window.AudioManager ? window.AudioManager.getVolume() : 0.7;
+            const p = a.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (e) {}
         }
       });
     }
+
     if (stopBtn) {
       stopBtn.addEventListener('click', () => {
         isPlaying = false;
@@ -204,12 +253,23 @@
         const tonearm = $('achTonearm');
         if (disc) disc.style.animationPlayState = 'paused';
         if (tonearm) tonearm.classList.remove('playing');
+        stopAchAudio();
       });
     }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
     });
+
+    // При изменении общей громкости — обновим и плеер достижений
+    if (window.AudioManager) {
+      const origSetVolume = window.AudioManager.setVolume;
+      window.AudioManager.setVolume = function(v) {
+        origSetVolume(v);
+        const a = getPlayerAudio();
+        if (a) { try { a.volume = window.AudioManager.getVolume(); } catch (e) {} }
+      };
+    }
 
     renderList();
   }
