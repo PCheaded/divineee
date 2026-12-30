@@ -2315,6 +2315,154 @@ h1 {
   line-height: 1.25;
 }
 
+/* ===== ДИСКИ ДОСТИЖЕНИЙ ===== */
+.ach-disc-slot {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Пустое гнездо (достижение не открыто) */
+.ach-disc-slot.empty {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #12151a 0%, #0a0c0f 70%);
+  border: 1px dashed #2a3038;
+  box-shadow: inset 0 2px 6px #00000090;
+}
+
+.ach-disc-slot.empty::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #1c2128;
+  box-shadow: inset 0 1px 2px #000;
+}
+
+/* Диск */
+.ach-disc {
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #0e1014 0%,
+      #0e1014 12%,
+      var(--disc-color, #c9a860) 13%,
+      var(--disc-color, #c9a860) 26%,
+      #1a1e24 27%,
+      #10131a 33%,
+      var(--disc-color, #c9a860) 34%,
+      var(--disc-color, #c9a860) 100%
+    );
+  box-shadow:
+    0 0 12px rgba(255,255,255,0.08),
+    inset 0 2px 6px rgba(255,255,255,0.15),
+    inset 0 -3px 8px rgba(0,0,0,0.6),
+    0 4px 10px rgba(0,0,0,0.6);
+  animation: disc-spin 9s linear infinite;
+  overflow: hidden;
+}
+
+.ach-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255,255,255,0.25) 0deg,
+    rgba(255,255,255,0) 40deg,
+    rgba(255,255,255,0.18) 120deg,
+    rgba(255,255,255,0) 200deg,
+    rgba(255,255,255,0.22) 280deg,
+    rgba(255,255,255,0) 360deg
+  );
+  mix-blend-mode: screen;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.ach-disc::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #12151a 0%, #0a0c0f 80%);
+  box-shadow: inset 0 0 6px #000;
+}
+
+.ach-disc-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26%;
+  height: 26%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3ede1, #c9b79b 70%, #8a7a60);
+  box-shadow: inset 0 1px 2px #fff8e0, inset 0 -1px 2px #6a5a3a;
+  z-index: 2;
+}
+
+.ach-disc-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  height: 7%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #12151a;
+  box-shadow: 0 0 2px #000;
+  z-index: 3;
+}
+
+@keyframes disc-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* В списке достижений — оставляем текст, диск вместо иконки */
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #14181d;
+  border: 1px solid #242a32;
+  border-radius: 1rem;
+  padding: 0.7rem 0.9rem;
+  transition: 0.2s;
+}
+
+.ach-item.unlocked {
+  background: linear-gradient(145deg, #16202a, #101820);
+  border-color: #3a5a7a;
+  box-shadow: 0 0 14px #3a5a7a40;
+}
+
+/* В тосте диск чуть меньше */
+.ach-toast .ach-disc-slot,
+.ach-toast .ach-disc {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Плавное затухание при наведении на неоткрытое достижение */
+.ach-item:not(.unlocked) .ach-disc-slot.empty {
+  opacity: 0.75;
+}
+
+/* Вращение диска при наведении — ускоряется */
+.ach-item.unlocked:hover .ach-disc {
+  animation-duration: 3.5s;
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
