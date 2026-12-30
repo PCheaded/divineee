@@ -2384,6 +2384,52 @@ h1 {
   box-shadow: 0 0 10px #a07ad850, inset 0 0 6px #000;
 }
 
+/* ===== ИКОНА ТЕОДОРА ЗА КРЕСТОМ ===== */
+.conf-theo-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 0 16px #a07ad870) saturate(0.85) brightness(0.9);
+  border-radius: 12px;
+}
+
+.conf-theo-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, transparent 40%, rgba(10, 6, 16, 0.55) 100%);
+  pointer-events: none;
+}
+
+/* Активна только в режиме Теодора */
+.conf-scene.theodore-mode .conf-theo-icon {
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* В режиме Сошедшей иконка скрыта */
+.conf-scene.iris-mode:not(.theodore-mode) .conf-theo-icon {
+  opacity: 0;
+}
+
+/* Слегка уменьшаем пентаграмму, чтобы икона и крест читались вместе */
+.conf-scene.theodore-mode .conf-pentagram {
+  width: 200px;
+  height: 200px;
+  opacity: 0.75;
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
