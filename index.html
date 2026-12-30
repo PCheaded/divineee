@@ -241,6 +241,7 @@
         <div class="ach-progress-text" id="achProgressText">0 / 0</div>
       </div>
       <div class="ach-list" id="achList"></div>
+      <button class="ach-reset-story" id="achResetStory" type="button" title="Сбросить житие, реестр и финал">Сбросить сюжет</button>
     </div>
   </div>
 
@@ -329,7 +330,28 @@
     </div>
   </div>
 
-  <!-- Боковой список меценатов -->
+  <!-- Реестр имён -->
+  <div class="finale-modal" id="finaleModal" aria-hidden="true">
+    <div class="finale-modal-backdrop" id="finaleBackdrop"></div>
+    <div class="finale-modal-content">
+      <div class="finale-modal-header">
+        <h3>📖 Реестр имён</h3>
+        <button class="finale-close" id="finaleClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="finale-body">
+        <div class="finale-empty" id="finaleEmpty">Имён пока нет.</div>
+        <ul class="finale-list" id="finaleList"></ul>
+        <div class="finale-input-wrap">
+          <label class="finale-label" for="finaleNameInput">Имя, которого ещё нет</label>
+          <input type="text" class="finale-input" id="finaleNameInput" name="finaleName" placeholder="Введи имя..." maxlength="40" autocomplete="off">
+          <button class="finale-btn" id="finaleSubmit">Назвать</button>
+          <div class="finale-error" id="finaleError"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Меценаты -->
   <aside class="patrons-panel" id="patronsPanel" aria-label="Меценаты храма">
     <div class="patrons-title">Меценаты</div>
     <ul class="patrons-list" id="patronsList"></ul>
@@ -359,6 +381,8 @@
   <script src="js/candle.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/life.js"></script>
+  <script src="js/names.js"></script>
+  <script src="js/finale.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/tasks.js"></script>
   <script src="js/prayer.js"></script>
