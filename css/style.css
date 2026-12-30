@@ -2704,6 +2704,82 @@ h1 {
 .ach-item-icon,
 .ach-toast-icon { display: none !important; }
 
+/* ===== БОКОВОЙ СПИСОК МЕЦЕНАТОВ ===== */
+.patrons-panel {
+  position: fixed;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  max-width: 190px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.38;
+  transition: opacity 0.4s ease;
+}
+
+.patrons-panel:hover {
+  opacity: 0.65;
+}
+
+.patrons-title {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.62rem;
+  letter-spacing: 3px;
+  color: #b9aa93;
+  text-transform: uppercase;
+  text-align: right;
+  margin-bottom: 0.6rem;
+  text-shadow: 0 0 6px #000000a0;
+  border-bottom: 1px dashed #3a3f47;
+  padding-bottom: 0.35rem;
+}
+
+.patrons-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: right;
+}
+
+.patrons-item {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  color: #cbbfae;
+  line-height: 1.25;
+  text-shadow: 0 0 6px #000000c0;
+  transition: color 0.25s;
+}
+
+.patrons-item:hover {
+  color: #fff8e0;
+}
+
+.patrons-item .patrons-rank {
+  display: block;
+  font-size: 0.56rem;
+  letter-spacing: 2px;
+  color: #8a8f98;
+  text-transform: uppercase;
+  margin-bottom: 0.05rem;
+}
+
+.patrons-item.dost {
+  color: #d8c8a8;
+}
+
+.patrons-item.dost .patrons-rank {
+  color: #c9a860;
+}
+
+@media (max-width: 1200px) {
+  .patrons-panel {
+    display: none;
+  }
+}
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
