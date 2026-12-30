@@ -568,6 +568,9 @@
   }
 
   function finishPrayer() {
+    // Флаг: хотя бы один грех вымолен
+    try { localStorage.setItem('divine_confessed_once', '1'); } catch (e) {}
+
     if (prayerInterval) { clearInterval(prayerInterval); prayerInterval = null; }
     if (prayerTimeout) { clearTimeout(prayerTimeout); prayerTimeout = null; }
     stopChoir();
