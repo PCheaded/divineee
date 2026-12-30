@@ -2315,18 +2315,280 @@ h1 {
   line-height: 1.25;
 }
 
-/* ===== ДИСКИ ДОСТИЖЕНИЙ ===== */
+/* ===== ПРОИГРЫВАТЕЛЬ ДОСТИЖЕНИЙ ===== */
+.ach-player {
+  margin-bottom: 1.1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.ach-player-base {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, #dcd8cc 0%, #c9c3b4 60%, #b8b1a0 100%);
+  border-radius: 1.2rem;
+  box-shadow:
+    0 18px 40px #000000cc,
+    inset 0 2px 0 #fff8e0,
+    inset 0 -4px 12px #6a6252;
+  border: 1px solid #8a8272;
+  overflow: hidden;
+}
+
+/* Винты по углам */
+.ach-player-base::before,
+.ach-player-base::after {
+  content: "";
+  position: absolute;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3ede1, #8a8272 70%, #4a4438);
+  box-shadow: inset 0 1px 2px #fff8e0, 0 1px 2px #00000080;
+  z-index: 5;
+}
+.ach-player-base::before { left: 12px; top: 12px; }
+.ach-player-base::after { right: 12px; top: 12px; }
+
+.ach-player-platter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 80%;
+  height: 80%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #9a927e 0%,
+      #7a7260 40%,
+      #6a6250 60%,
+      #4a4438 100%);
+  box-shadow:
+    inset 0 0 30px #000000a0,
+    inset 0 0 0 6px #3a342a,
+    0 6px 14px #00000080;
+}
+
+.ach-player-disc {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%,
+      #0e1014 0%,
+      #0e1014 7%,
+      var(--disc-color, #c9a860) 8%,
+      var(--disc-color, #c9a860) 22%,
+      #14181e 23%,
+      #10131a 30%,
+      var(--disc-color, #c9a860) 31%,
+      var(--disc-color, #c9a860) 100%
+    );
+  box-shadow:
+    0 0 20px rgba(255,255,255,0.1),
+    inset 0 2px 8px rgba(255,255,255,0.18),
+    inset 0 -4px 12px rgba(0,0,0,0.65),
+    0 4px 12px rgba(0,0,0,0.6);
+  animation: disc-spin 9s linear infinite;
+  overflow: hidden;
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+.ach-player-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255,255,255,0.28) 0deg,
+    rgba(255,255,255,0) 35deg,
+    rgba(255,255,255,0.18) 110deg,
+    rgba(255,255,255,0) 190deg,
+    rgba(255,255,255,0.24) 270deg,
+    rgba(255,255,255,0) 360deg
+  );
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.ach-player-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 30%;
+  height: 30%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f3ede1, #c9b79b 70%, #8a7a60);
+  box-shadow: inset 0 1px 2px #fff8e0, inset 0 -1px 2px #6a5a3a;
+  z-index: 2;
+  transition: opacity 0.4s ease;
+}
+
+.ach-player-hole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7%;
+  height: 7%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #12151a;
+  box-shadow: 0 0 3px #000;
+  z-index: 3;
+}
+
+/* Пустое состояние — достижение не открыто */
+.ach-player-disc.empty {
+  opacity: 0.25;
+  animation: none;
+  filter: grayscale(1) brightness(0.5);
+}
+.ach-player-disc.empty .ach-player-label { opacity: 0.2; }
+
+/* Тонарм */
+.ach-player-tonearm {
+  position: absolute;
+  right: 6%;
+  top: 8%;
+  width: 48%;
+  height: 58%;
+  transform-origin: 92% 8%;
+  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ach-player-tonearm.playing {
+  transform: rotate(-10deg);
+}
+
+.ach-tonearm-pivot {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a342c, #14110c 80%);
+  box-shadow: inset 0 1px 2px #8a8272, 0 2px 4px #00000080;
+}
+
+.ach-tonearm-rod {
+  position: absolute;
+  right: 9px;
+  top: 12px;
+  width: 5px;
+  height: 86%;
+  background: linear-gradient(90deg, #8a8272, #dcd8cc 50%, #8a8272);
+  border-radius: 3px;
+  transform-origin: 50% 0;
+  transform: rotate(28deg);
+  box-shadow: 0 1px 3px #00000080;
+}
+
+.ach-tonearm-head {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 16px;
+  height: 26px;
+  background: linear-gradient(145deg, #3a342c, #14110c);
+  border-radius: 4px;
+  transform: translate(-42%, -6px) rotate(28deg);
+  box-shadow: 0 2px 4px #00000080;
+}
+
+/* Кнопки */
+.ach-player-controls {
+  position: absolute;
+  left: 4%;
+  bottom: 4%;
+  display: flex;
+  gap: 0.4rem;
+  z-index: 5;
+}
+
+.ach-player-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a342c, #14110c 80%);
+  border: 1px solid #5a5244;
+  color: #dcd8cc;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+  box-shadow: 0 2px 4px #00000080, inset 0 1px 0 #ffffff1a;
+}
+.ach-player-btn:hover {
+  border-color: #c9a860;
+  color: #fff8e0;
+  box-shadow: 0 0 10px #c9a86070;
+}
+
+.ach-player-caption {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.65rem;
+  letter-spacing: 1.5px;
+  color: #3a342c;
+  text-transform: uppercase;
+  max-width: 55%;
+  text-align: right;
+  z-index: 5;
+  text-shadow: 0 1px 0 #fff8e080;
+  pointer-events: none;
+}
+
+/* ===== СПИСОК ДОСТИЖЕНИЙ ===== */
+.ach-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: #14181d;
+  border: 1px solid #242a32;
+  border-radius: 1rem;
+  padding: 0.7rem 0.9rem;
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.ach-item.unlocked {
+  background: linear-gradient(145deg, #16202a, #101820);
+  border-color: #3a5a7a;
+  box-shadow: 0 0 14px #3a5a7a40;
+}
+
+.ach-item.active {
+  border-color: #c9a860;
+  box-shadow: 0 0 18px #c9a86070, inset 0 0 12px #00000060;
+}
+
+.ach-item:hover {
+  border-color: #6a8aaa;
+}
+
+/* Диск в списке — увеличенный */
 .ach-disc-slot {
   position: relative;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 3.4rem;
+  height: 3.4rem;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Пустое гнездо (достижение не открыто) */
 .ach-disc-slot.empty {
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, #12151a 0%, #0a0c0f 70%);
@@ -2336,28 +2598,27 @@ h1 {
 
 .ach-disc-slot.empty::after {
   content: "";
-  width: 0.35rem;
-  height: 0.35rem;
+  width: 0.45rem;
+  height: 0.45rem;
   border-radius: 50%;
   background: #1c2128;
   box-shadow: inset 0 1px 2px #000;
 }
 
-/* Диск */
 .ach-disc {
   position: relative;
-  width: 2.6rem;
-  height: 2.6rem;
+  width: 3.4rem;
+  height: 3.4rem;
   border-radius: 50%;
   background:
     radial-gradient(circle at 50% 50%,
       #0e1014 0%,
-      #0e1014 12%,
-      var(--disc-color, #c9a860) 13%,
+      #0e1014 10%,
+      var(--disc-color, #c9a860) 11%,
       var(--disc-color, #c9a860) 26%,
       #1a1e24 27%,
-      #10131a 33%,
-      var(--disc-color, #c9a860) 34%,
+      #10131a 34%,
+      var(--disc-color, #c9a860) 35%,
       var(--disc-color, #c9a860) 100%
     );
   box-shadow:
@@ -2391,7 +2652,7 @@ h1 {
 .ach-disc::after {
   content: "";
   position: absolute;
-  inset: 38%;
+  inset: 36%;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, #12151a 0%, #0a0c0f 80%);
   box-shadow: inset 0 0 6px #000;
@@ -2428,40 +2689,20 @@ h1 {
   to   { transform: rotate(360deg); }
 }
 
-/* В списке достижений — оставляем текст, диск вместо иконки */
-.ach-item {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  background: #14181d;
-  border: 1px solid #242a32;
-  border-radius: 1rem;
-  padding: 0.7rem 0.9rem;
-  transition: 0.2s;
-}
-
-.ach-item.unlocked {
-  background: linear-gradient(145deg, #16202a, #101820);
-  border-color: #3a5a7a;
-  box-shadow: 0 0 14px #3a5a7a40;
-}
-
-/* В тосте диск чуть меньше */
-.ach-toast .ach-disc-slot,
-.ach-toast .ach-disc {
-  width: 2.2rem;
-  height: 2.2rem;
-}
-
-/* Плавное затухание при наведении на неоткрытое достижение */
-.ach-item:not(.unlocked) .ach-disc-slot.empty {
-  opacity: 0.75;
-}
-
-/* Вращение диска при наведении — ускоряется */
 .ach-item.unlocked:hover .ach-disc {
   animation-duration: 3.5s;
 }
+
+/* Тост */
+.ach-toast .ach-disc-slot,
+.ach-toast .ach-disc {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+/* Убираем старые стили иконок, если были */
+.ach-item-icon,
+.ach-toast-icon { display: none !important; }
 
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
