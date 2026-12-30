@@ -42,8 +42,7 @@
 
   // ============================================================
   // ПРАЗДНИКИ И ЖИТИЯ.
-  // Каждый ключ даты может содержать МАССИВ событий —
-  // так 2 февраля получает и Сретение, и Пришествие Теодора.
+  // Ключ даты -> массив событий.
   // ============================================================
   const FIXED_HOLIDAYS = {
     '01-01': [{
@@ -341,12 +340,11 @@
 
   function pad2(n) { return String(n).padStart(2, '0'); }
 
-  // Возвращает МАССИВ праздников для даты
+  // Возвращает массив праздников для даты
   function getHolidays(month, day, year) {
     const key = pad2(month + 1) + '-' + pad2(day);
     const fixed = FIXED_HOLIDAYS[key] || [];
     const movable = getMovableHolidays(year)[key] || [];
-    // Объединяем: подвижные + фиксированные (без дублей по name)
     const all = [...movable];
     fixed.forEach(f => {
       if (!all.some(x => x.name === f.name)) all.push(f);
@@ -354,10 +352,7 @@
     return all;
   }
 
-  // ============================================================
-  // ОБНОВЛЕНИЕ ДНЯ + ДВУХ СВИТКОВ
-  // ============================================================
-  function fillScroll(scrollEl, chapterEl, titleEl, textEl, holiday, specialClass) {
+  function fillScroll(scrollEl, chapterEl, titleEl, textEl, holiday) {
     if (!scrollEl || !chapterEl || !titleEl || !textEl) return;
     if (!holiday || !holiday.text) {
       scrollEl.style.display = 'none';
@@ -372,6 +367,9 @@
     textEl.textContent = holiday.text;
   }
 
+  // ============================================================
+  // ОБНОВЛЕНИЕ ДНЯ + ДВУХ СВИТКОВ + СЕКРЕТКА 4 МАЯ
+  // ============================================================
   function updateDayInfo(date) {
     if (!dayInfo || !dayInfoDate || !dayInfoHoliday) return;
 
@@ -383,7 +381,6 @@
     dayInfoDate.textContent = `${d.getDate()} ${monthNamesGenitive[d.getMonth()]} ${d.getFullYear()}`;
 
     if (holidays.length > 0) {
-      // В левой панели — перечисляем названия через « · »
       dayInfoHoliday.textContent = holidays.map(h => h.name).join(' · ');
       dayInfo.classList.add('holiday');
       if (holidays.some(h => h.type === 'special')) {
@@ -397,9 +394,12 @@
       dayInfoHoliday.textContent = 'Обычный день';
     }
 
-    // Свиток 1
+    // Секретная тема: 4 мая
+    const isMay4 = (d.getMonth() === 4 && d.getDate() === 4);
+    document.body.classList.toggle('may4', isMay4);
+
+    // Свиток 1 и 2
     fillScroll(dayScroll, scrollChapter, scrollTitle, scrollText, holidays[0] || null);
-    // Свиток 2
     fillScroll(dayScroll2, scrollChapter2, scrollTitle2, scrollText2, holidays[1] || null);
   }
 
@@ -457,7 +457,6 @@
       const holidays = getHolidays(monthForHoliday, cell.day, yearForHoliday);
       if (holidays.length > 0) {
         dayDiv.classList.add('holiday');
-        // Для цвета берём первый «старший» тип
         const primary = holidays.find(h => h.type === 'special')
                      || holidays.find(h => h.type === 'theodore')
                      || holidays[0];
@@ -466,6 +465,8 @@
         dayDiv.title = holidays.map(h => h.name).join(' · ');
         dayDiv.setAttribute('aria-label', `${cell.day} — ${holidays.map(h => h.name).join(', ')}`);
       }
+
+      // 4 мая НИКАК не помечаем — секретка
 
       if (selectedDate &&
           selectedDate.getDate() === cell.day &&
