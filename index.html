@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Динамический фон (меняется по времени суток) -->
+  <!-- Динамический фон -->
   <canvas id="bgCanvas" class="bg-canvas"></canvas>
 
   <div class="divine-machine">
@@ -95,7 +95,6 @@
             <button class="prayer-stop-btn" id="stopPrayerBtn">Прервать</button>
           </div>
 
-          <!-- Регулятор громкости -->
           <div class="volume-control" id="volumeControl">
             <span class="volume-icon" id="volumeIcon">🔊</span>
             <input type="range" class="volume-slider" id="volumeSlider" name="volume"
@@ -104,7 +103,6 @@
             <span class="volume-value" id="volumeValue">70%</span>
           </div>
 
-          <!-- Бегущая строка на латыни -->
           <div class="prayer-marquee" id="prayerMarquee">
             <div class="marquee-track" id="marqueeTrack">
               <span class="marquee-text" id="marqueeText"></span>
@@ -126,7 +124,6 @@
           </div>
           <div class="days-grid" id="daysGrid"></div>
 
-          <!-- Свиток 1 -->
           <div class="scroll" id="dayScroll" style="display:none;">
             <div class="scroll-top"></div>
             <div class="scroll-body">
@@ -137,7 +134,6 @@
             <div class="scroll-bottom"></div>
           </div>
 
-          <!-- Свиток 2 (для дней с двумя праздниками, например 2 февраля) -->
           <div class="scroll scroll-second" id="dayScroll2" style="display:none;">
             <div class="scroll-top"></div>
             <div class="scroll-body">
@@ -168,7 +164,7 @@
 
   <!-- ===== МОДАЛЬНЫЕ ОКНА (вне .divine-machine) ===== -->
 
-  <!-- Модальное окно: колесо смертных грехов -->
+  <!-- Колесо грехов -->
   <div class="sin-modal" id="sinModal" aria-hidden="true">
     <div class="sin-modal-backdrop" id="sinBackdrop"></div>
     <div class="sin-modal-content">
@@ -191,7 +187,7 @@
     </div>
   </div>
 
-  <!-- Модальное окно: достижения -->
+  <!-- Достижения -->
   <div class="ach-modal" id="achModal" aria-hidden="true">
     <div class="ach-modal-backdrop" id="achBackdrop"></div>
     <div class="ach-modal-content">
@@ -207,10 +203,9 @@
     </div>
   </div>
 
-  <!-- Всплывающие уведомления достижений -->
   <div class="ach-toasts" id="achToasts"></div>
 
-  <!-- Модальное окно: вымаливание грехов -->
+  <!-- Вымолвить грехи -->
   <div class="conf-modal" id="confModal" aria-hidden="true">
     <div class="conf-modal-backdrop" id="confBackdrop"></div>
     <div class="conf-modal-content">
@@ -278,17 +273,21 @@
     </div>
   </div>
 
-  <!-- Скрытые аудио-элементы (локальные файлы) -->
+  <!-- Три хора -->
   <audio id="choirAudio1" loop preload="none" style="display:none">
-    <source src="music/choir_1.mp3" type="audio/mpeg">
+    <source src="music/Dies_nox_et_omnia.mp3" type="audio/mpeg">
   </audio>
   <audio id="choirAudio2" loop preload="none" style="display:none">
-    <source src="music/choir_2.mp3" type="audio/mpeg">
+    <source src="music/Ecce_gratum.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="choirAudio3" loop preload="none" style="display:none">
+    <source src="music/Floret_Silva.mp3" type="audio/mpeg">
   </audio>
 
   <!-- Скрипты -->
   <script src="js/achievements.js"></script>
   <script src="js/audio-manager.js"></script>
+  <script src="js/sfx.js"></script>
   <script src="js/candle.js"></script>
   <script src="js/calendar.js"></script>
   <script src="js/tasks.js"></script>
