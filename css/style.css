@@ -357,6 +357,12 @@ h1 {
   0% { box-shadow: 0 0 12px #d85a8a70, inset 0 0 10px #000; }
   100% { box-shadow: 0 0 24px #d85a8ab0, inset 0 0 10px #000; }
 }
+.day-cell.holiday-theodore {
+  border-color: #a07ad8;
+  background: linear-gradient(145deg, #241e30, #18141e);
+  color: #e0d0ff;
+  box-shadow: 0 0 10px #a07ad850, inset 0 0 6px #000;
+}
 .day-cell.holiday::after {
   content: "";
   position: absolute;
@@ -825,6 +831,11 @@ h1 {
   background: linear-gradient(145deg, #3a1e2a, #241018);
   box-shadow: inset 0 0 12px #00000080, 0 0 18px #d85a8a70;
 }
+.day-info.holiday-theodore {
+  border-color: #a07ad8;
+  background: linear-gradient(145deg, #201a2a, #16101e);
+  box-shadow: inset 0 0 12px #00000080, 0 0 18px #a07ad870;
+}
 .day-info-date {
   font-size: 0.7rem;
   letter-spacing: 2px;
@@ -842,6 +853,7 @@ h1 {
 }
 .day-info.holiday .day-info-holiday { color: #ffe8b0; }
 .day-info.holiday-special .day-info-holiday { color: #ffd0e0; }
+.day-info.holiday-theodore .day-info-holiday { color: #e8d0ff; }
 
 /* ЧАСЫ */
 .local-clock {
@@ -872,14 +884,21 @@ h1 {
   text-transform: uppercase;
 }
 
-/* МОДАЛКИ */
+/* ===== МОДАЛКИ ===== */
 .sin-modal, .ach-modal, .conf-modal {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   display: none;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
 }
 .sin-modal { z-index: 1000; }
 .ach-modal { z-index: 1001; }
@@ -892,6 +911,7 @@ h1 {
   background: rgba(5, 6, 8, 0.85);
   backdrop-filter: blur(4px);
   animation: fade-in 0.25s ease;
+  pointer-events: auto;
 }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -900,14 +920,17 @@ h1 {
   z-index: 1;
   width: 100%;
   max-width: 560px;
-  max-height: 90vh;
+  margin: auto;
+  max-height: calc(100vh - 3rem);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #101317;
   border: 1px solid #3a3020;
   border-radius: 1.8rem;
   padding: 1.8rem 1.6rem 2rem;
   box-shadow: 0 30px 60px #000000cc, inset 0 1px 0 #ffffff0a;
   animation: pop-in 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  pointer-events: auto;
 }
 @keyframes pop-in {
   from { opacity: 0; transform: scale(0.92) translateY(10px); }
@@ -1821,7 +1844,7 @@ h1 {
 }
 .conf-modal-content {
   max-width: 600px;
-  max-height: 92vh;
+  max-height: calc(100vh - 3rem);
   border-color: #3a3020;
 }
 .conf-scene {
@@ -1910,12 +1933,59 @@ h1 {
 .conf-pentagram svg { width: 100%; height: 100%; filter: drop-shadow(0 0 16px #b05ad890); }
 .conf-pentagram.active { opacity: 1; }
 
+.conf-scene.theodore-mode .conf-pentagram {
+  width: 200px;
+  height: 200px;
+  opacity: 0.75;
+}
+
+/* Икона Теодора за крестом */
+.conf-theo-icon {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 160px;
+  height: 160px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: drop-shadow(0 0 16px #a07ad870) saturate(0.85) brightness(0.9);
+  border-radius: 12px;
+}
+.conf-theo-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, transparent 40%, rgba(10, 6, 16, 0.55) 100%);
+  pointer-events: none;
+}
+.conf-scene.theodore-mode .conf-theo-icon {
+  opacity: 0.85;
+  transform: translate(-50%, -50%) scale(1);
+}
+.conf-scene.iris-mode:not(.theodore-mode) .conf-theo-icon {
+  opacity: 0;
+}
+
 .conf-scene.iris-mode .conf-flame {
   background: radial-gradient(circle at 50% 30%, #f0d0ff, #b05ad8, #6a2a8a);
   filter: blur(1.5px) drop-shadow(0 0 14px #b05ad8);
 }
 .conf-scene.iris-mode .conf-cross {
   filter: drop-shadow(0 0 18px #b05ad8a0);
+}
+.conf-scene.theodore-mode .conf-flame {
+  background: radial-gradient(circle at 50% 30%, #f0e0ff, #a07ad8, #5a3a8a);
+  filter: blur(1.5px) drop-shadow(0 0 14px #a07ad8);
+}
+.conf-scene.theodore-mode .conf-cross {
+  filter: drop-shadow(0 0 18px #a07ad8a0);
 }
 
 .conf-marquee {
@@ -2243,191 +2313,6 @@ h1 {
   letter-spacing: 1px;
   color: #e8f4ff;
   line-height: 1.25;
-}
-
-/* ===== СВИТОК ЖИТИЯ ===== */
-.scroll {
-  margin-top: 1rem;
-  position: relative;
-  animation: scroll-unroll 0.45s ease;
-}
-
-@keyframes scroll-unroll {
-  from { opacity: 0; transform: translateY(-8px) scaleY(0.9); }
-  to   { opacity: 1; transform: translateY(0) scaleY(1); }
-}
-
-.scroll-top,
-.scroll-bottom {
-  height: 14px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #3a2a18, #7a5a32 20%, #c9a860 50%, #7a5a32 80%, #3a2a18);
-  box-shadow: 0 2px 6px #00000090, inset 0 1px 0 #ffe8b080;
-  position: relative;
-}
-
-.scroll-top::before,
-.scroll-top::after,
-.scroll-bottom::before,
-.scroll-bottom::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 10px; height: 18px;
-  transform: translateY(-50%);
-  background: linear-gradient(180deg, #6a4a24, #3a2a18);
-  border-radius: 4px;
-  box-shadow: inset 0 1px 0 #c9a86080;
-}
-.scroll-top::before, .scroll-bottom::before { left: -6px; }
-.scroll-top::after, .scroll-bottom::after { right: -6px; }
-
-.scroll-body {
-  background: linear-gradient(180deg, #e8dcc0 0%, #dccfae 50%, #d2c4a0 100%);
-  color: #2a1e12;
-  padding: 0.9rem 1.1rem 1rem;
-  border-left: 2px solid #b89a60;
-  border-right: 2px solid #b89a60;
-  box-shadow: inset 0 0 30px #8a6a3a40, inset 0 0 12px #fff8e030;
-  position: relative;
-}
-
-.scroll-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 24px, #8a6a3a10 24px 25px);
-  pointer-events: none;
-}
-
-.scroll-chapter {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 0.7rem;
-  letter-spacing: 3px;
-  color: #7a5a2a;
-  text-transform: uppercase;
-  margin-bottom: 0.25rem;
-}
-
-.scroll-title {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 1rem;
-  letter-spacing: 1.5px;
-  color: #3a2410;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 1px 0 #fff8e060;
-}
-
-.scroll-text {
-  font-family: 'Cinzel', 'Times New Roman', serif;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: #2a1e12;
-  text-align: justify;
-  position: relative;
-  z-index: 1;
-}
-
-.scroll-text::first-letter {
-  font-size: 1.9em;
-  float: left;
-  line-height: 0.9;
-  padding: 0.05em 0.08em 0 0;
-  color: #6a2a1a;
-  font-weight: 700;
-}
-
-/* Особый свиток для Сошедшей */
-.scroll.special .scroll-body {
-  background: linear-gradient(180deg, #2a1a24 0%, #1e121a 100%);
-  color: #e8d0e0;
-  border-left-color: #8a4a6a;
-  border-right-color: #8a4a6a;
-  box-shadow: inset 0 0 30px #00000090, inset 0 0 12px #d85a8a30;
-}
-.scroll.special .scroll-chapter { color: #d85a8a; }
-.scroll.special .scroll-title { color: #ffd0e0; text-shadow: 0 0 12px #d85a8a80; }
-.scroll.special .scroll-text { color: #e8d0e0; }
-.scroll.special .scroll-text::first-letter { color: #ff7ab8; }
-
-/* Второй свиток */
-.scroll.scroll-second {
-  margin-top: 0.9rem;
-}
-
-/* Свиток Теодора — особый тёпло-фиолетовый оттенок (сын Сошедшей) */
-.scroll.theodore .scroll-body {
-  background: linear-gradient(180deg, #201a2a 0%, #16101e 100%);
-  color: #e8d8f0;
-  border-left-color: #6a4a8a;
-  border-right-color: #6a4a8a;
-  box-shadow: inset 0 0 30px #00000090, inset 0 0 12px #a07ad830;
-}
-.scroll.theodore .scroll-chapter { color: #a07ad8; }
-.scroll.theodore .scroll-title { color: #e8d0ff; text-shadow: 0 0 12px #a07ad880; }
-.scroll.theodore .scroll-text { color: #e0d0f0; }
-.scroll.theodore .scroll-text::first-letter { color: #d8a8f0; }
-
-.day-info.holiday-theodore {
-  border-color: #a07ad8;
-  background: linear-gradient(145deg, #201a2a, #16101e);
-  box-shadow: inset 0 0 12px #00000080, 0 0 18px #a07ad870;
-}
-.day-info.holiday-theodore .day-info-holiday { color: #e8d0ff; }
-
-.day-cell.holiday-theodore {
-  border-color: #a07ad8;
-  background: linear-gradient(145deg, #241e30, #18141e);
-  color: #e0d0ff;
-  box-shadow: 0 0 10px #a07ad850, inset 0 0 6px #000;
-}
-
-/* ===== ИКОНА ТЕОДОРА ЗА КРЕСТОМ ===== */
-.conf-theo-icon {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 160px;
-  height: 160px;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  opacity: 0;
-  transition: opacity 0.8s ease, transform 0.8s ease;
-  pointer-events: none;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  filter: drop-shadow(0 0 16px #a07ad870) saturate(0.85) brightness(0.9);
-  border-radius: 12px;
-}
-
-.conf-theo-icon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 12px;
-  background: radial-gradient(circle at 50% 40%, transparent 40%, rgba(10, 6, 16, 0.55) 100%);
-  pointer-events: none;
-}
-
-/* Активна только в режиме Теодора */
-.conf-scene.theodore-mode .conf-theo-icon {
-  opacity: 0.85;
-  transform: translate(-50%, -50%) scale(1);
-}
-
-/* В режиме Сошедшей иконка скрыта */
-.conf-scene.iris-mode:not(.theodore-mode) .conf-theo-icon {
-  opacity: 0;
-}
-
-/* Слегка уменьшаем пентаграмму, чтобы икона и крест читались вместе */
-.conf-scene.theodore-mode .conf-pentagram {
-  width: 200px;
-  height: 200px;
-  opacity: 0.75;
 }
 
 @media (max-width: 800px) {
