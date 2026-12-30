@@ -40,7 +40,6 @@
 
   if (!confBtn || !confModal) return;
 
-  // Икона Теодора (локальный файл)
   if (confTheoIcon) {
     confTheoIcon.style.backgroundImage = "url('img/TheoIcon.jpg')";
   }
@@ -65,7 +64,7 @@
   let stage = 'name';
   let targetName = '';
   let reasonText = '';
-  let mode = 'default'; // default | god | iris | theodore
+  let mode = 'default';
   let chosenSin = null;
 
   let prayerInterval = null;
@@ -73,9 +72,6 @@
   let prayerStartTime = 0;
   let prayerDuration = 60;
 
-  let audio = null;
-
-  // ---- Регулярки ----
   const IRIS_REGEX = /(?:^|[^а-яёa-z])(ир(?:а|ина|инка|ишка|очка|очк|уля|уль|ка|ы|е|у|ой|ин|ам|ами|ах)?|сошедш(?:ая|ей|ую|ею|аяся|ейся))(?=$|[^а-яёa-z])/giu;
   const THEODORE_REGEX = /(?:^|[^а-яёa-z])(теодор|феодор|теодора|теодору|теодором|феодора|феодору|феодором|сын\s+сошедшей|сына\s+сошедшей|сыну\s+сошедшей|сыном\s+сошедшей)(?=$|[^а-яёa-z])/giu;
 
@@ -115,39 +111,14 @@
     }
   }
 
-  function startChoir() {
-    const audios = [
-      document.getElementById('choirAudio1'),
-      document.getElementById('choirAudio2')
-    ].filter(Boolean);
-    if (audios.length === 0) return;
-
-    const idx = Math.floor(Math.random() * audios.length);
-    audio = audios[idx];
-
-    let vol = 0.7;
-    try {
-      const saved = localStorage.getItem('divine_volume');
-      if (saved !== null) {
-        const v = parseFloat(saved);
-        if (!isNaN(v) && v >= 0 && v <= 1) vol = v;
-      }
-    } catch (e) {}
-
-    audios.forEach(a => { try { a.pause(); } catch (e) {} });
-    try {
-      audio.currentTime = 0;
-      audio.volume = vol;
-      const p = audio.play();
-      if (p && typeof p.catch === 'function') p.catch(() => {});
-    } catch (e) {}
+  function startChoir(trackKey) {
+    if (window.AudioManager) {
+      window.AudioManager.request('confession', trackKey || 'ecce_gratum');
+    }
   }
 
   function stopChoir() {
-    if (audio) {
-      try { audio.pause(); } catch (e) {}
-      audio = null;
-    }
+    if (window.AudioManager) window.AudioManager.release('confession');
   }
 
   function startMarquee(text) {
@@ -239,12 +210,12 @@
     const name = confNameInput.value.trim();
     if (!name) {
       confNameError.textContent = 'Впиши имя.';
+      if (window.SFX) window.SFX.error();
       return;
     }
     confNameError.textContent = '';
     targetName = name;
 
-    // Сначала Теодор, чтобы «сын Сошедшей» не ловился как Сошедшая
     if (isTheodoreName(name)) {
       mode = 'theodore';
       startTheodoreDialog();
@@ -277,6 +248,7 @@
     const text = confReasonInput.value.trim();
     if (!text) {
       confReasonError.textContent = 'Опиши, за что извиняешься.';
+      if (window.SFX) window.SFX.error();
       return;
     }
     confReasonError.textContent = '';
@@ -383,6 +355,7 @@
         if (spinning) return;
         spinning = true;
         chosenSin = sin;
+        if (window.SFX) window.SFX.wheelTick();
 
         const segCenter = i * SEG + SEG / 2;
         const currentMod = ((rotation % 360) + 360) % 360;
@@ -396,6 +369,7 @@
 
         setTimeout(() => {
           spinning = false;
+          if (window.SFX) window.SFX.wheelStop();
           startPrayer();
         }, 900);
       });
@@ -426,9 +400,7 @@
     confWheel.appendChild(svg);
   }
 
-  // ============================================================
   // ДИАЛОГ СОШЕДШЕЙ
-  // ============================================================
   function startIrisDialog() {
     stage = 'dialog';
     hideAllSteps();
@@ -471,9 +443,7 @@
     confDialogChoices.appendChild(btn);
   }
 
-  // ============================================================
-  // ДИАЛОГ ТЕОДОРА (стоический)
-  // ============================================================
+  // ДИАЛОГ ТЕОДОРА
   function startTheodoreDialog() {
     stage = 'dialog';
     hideAllSteps();
@@ -516,9 +486,6 @@
     confDialogChoices.appendChild(btn);
   }
 
-  // ============================================================
-  // МОЛИТВА
-  // ============================================================
   function startPrayer() {
     stage = 'prayer';
     hideAllSteps();
@@ -538,6 +505,7 @@
       }
       startMarquee(LATIN_LINES.theodore);
       confPrayerLabel.textContent = 'Молитва Теодору · хор · тишина';
+      startChoir('floret_silva');
     } else if (isIris) {
       confScene.classList.add('iris-mode');
       if (confPentagram) {
@@ -546,6 +514,7 @@
       }
       startMarquee(LATIN_LINES.iris);
       confPrayerLabel.textContent = 'Молитва Сошедшей · хор · тишина';
+      startChoir('dies_nox');
     } else if (isGod) {
       if (confPentagram) {
         confPentagram.classList.remove('active');
@@ -553,6 +522,7 @@
       }
       startMarquee(LATIN_LINES.god);
       confPrayerLabel.textContent = 'Молитва Господу · хор · тишина';
+      startChoir('ecce_gratum');
     } else {
       if (confPentagram) {
         confPentagram.classList.remove('active');
@@ -560,6 +530,7 @@
       }
       startMarquee(LATIN_LINES.default);
       confPrayerLabel.textContent = `Молитва · ${targetName} · хор · тишина`;
+      startChoir('ecce_gratum');
     }
 
     let textParts = [];
@@ -582,8 +553,7 @@
     prayerStartTime = Date.now();
     prayerDuration = 60;
     confPrayerTimer.textContent = formatTime(prayerDuration);
-
-    startChoir();
+    if (window.SFX) window.SFX.prayerStart();
 
     if (prayerInterval) clearInterval(prayerInterval);
     prayerInterval = setInterval(() => {
@@ -606,6 +576,7 @@
     confPrayerTimer.textContent = '00:00';
     confPrayerLabel.textContent = 'Молитва завершена';
     confPrayerText.innerHTML = `<span style="color:#ffe0a0;">Грех вымолен. Пламя приняло молитву.</span>`;
+    if (window.SFX) window.SFX.prayerEnd();
 
     confStopBtn.textContent = 'Закрыть';
     confStopBtn.onclick = () => closeModal();
