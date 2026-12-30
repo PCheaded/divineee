@@ -3067,7 +3067,239 @@ body.may4 .divine-machine {
   transition: opacity 0.4s ease;
   pointer-events: none;
   user-select: none;
-}н
+}
+
+/* ===== СТРОКА-ЗАЦЕПКА ФИНАЛА ===== */
+.finale-hook {
+  background: none;
+  border: none;
+  color: #b05ad8;
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px dashed #6a2a8a;
+  transition: 0.25s;
+  text-shadow: 0 0 10px #b05ad880;
+}
+.finale-hook:hover {
+  color: #fff;
+  border-bottom-color: #ff7ab8;
+  text-shadow: 0 0 16px #ff7ab8a0;
+}
+
+/* ===== МОДАЛКА РЕЕСТРА ===== */
+.finale-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+  z-index: 1004;
+}
+.finale-modal.open { display: flex; }
+.finale-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 6, 8, 0.92);
+  backdrop-filter: blur(5px);
+  pointer-events: auto;
+}
+.finale-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  margin: auto;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #101317;
+  border: 1px solid #4a2a6a;
+  border-radius: 1.8rem;
+  padding: 1.8rem 1.6rem 2rem;
+  box-shadow: 0 30px 60px #000000cc, 0 0 30px #6a2a8a40, inset 0 1px 0 #ffffff0a;
+  pointer-events: auto;
+}
+.finale-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.1rem;
+  border-bottom: 1px dashed #4a2a6a;
+  padding-bottom: 0.7rem;
+}
+.finale-modal-header h3 {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  letter-spacing: 3px;
+  color: #d8b8f0;
+  text-transform: uppercase;
+}
+.finale-close {
+  background: none;
+  border: 1px solid #4a3a5a;
+  color: #a88ac8;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+.finale-close:hover { background: #2a1f3a; border-color: #b05ad8; color: #fff; }
+
+.finale-body { display: flex; flex-direction: column; gap: 0.8rem; }
+.finale-empty {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: #6a5a7a;
+  text-align: center;
+  padding: 0.6rem;
+}
+.finale-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.finale-list::-webkit-scrollbar { width: 5px; }
+.finale-list::-webkit-scrollbar-track { background: #1a1e23; border-radius: 10px; }
+.finale-list::-webkit-scrollbar-thumb { background: #4a2a6a; border-radius: 10px; }
+.finale-name {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.86rem;
+  letter-spacing: 1px;
+  color: #c8a8e8;
+  padding: 0.35rem 0.6rem;
+  border-left: 2px solid #6a2a8a;
+  background: rgba(30, 16, 40, 0.5);
+  border-radius: 0.35rem;
+}
+
+.finale-input-wrap {
+  margin-top: 0.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed #3a2a4a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.finale-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #8a6aaa;
+  text-transform: uppercase;
+  text-align: center;
+}
+.finale-input {
+  width: 100%;
+  background: #14181d;
+  border: 1px solid #4a2a6a;
+  border-radius: 0.8rem;
+  padding: 0.7rem 1rem;
+  color: #e2dbd1;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: 0.2s;
+  box-shadow: inset 0 2px 6px #00000080;
+}
+.finale-input::placeholder { color: #636a73; font-style: italic; }
+.finale-input:focus {
+  border-color: #b05ad8;
+  box-shadow: 0 0 12px #b05ad860, inset 0 2px 6px #000;
+}
+.finale-btn {
+  display: block;
+  width: 100%;
+  background: linear-gradient(145deg, #2a1830, #1a1020);
+  border: 1px solid #6a2a8a;
+  color: #e0c0f0;
+  padding: 0.65rem;
+  border-radius: 2rem;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 10px #00000070;
+}
+.finale-btn:hover {
+  background: linear-gradient(145deg, #3a2040, #24142c);
+  border-color: #d8a8f0;
+  color: #fff;
+  box-shadow: 0 0 16px #b05ad870;
+}
+.finale-error {
+  min-height: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: #c97a6a;
+  text-align: center;
+}
+
+/* ===== КНОПКА СБРОСА В ДОСТИЖЕНИЯХ ===== */
+.ach-reset-story {
+  display: block;
+  margin: 1rem auto 0;
+  background: none;
+  border: 1px dashed #4a2a3a;
+  color: #8a6a7a;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  padding: 0.4rem 1rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: 0.2s;
+  text-transform: uppercase;
+}
+.ach-reset-story:hover {
+  border-color: #a55;
+  color: #fbb;
+}
+
+/* ===== ПОЛНОЕ ЖИТИЕ ===== */
+.life-full {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  background: linear-gradient(180deg, #2a1a24 0%, #1e121a 100%);
+  border: 1px solid #8a4a6a;
+  border-radius: 1rem;
+  box-shadow: inset 0 0 30px #00000090, inset 0 0 12px #d85a8a30;
+}
+.life-full-title {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #ffd0e0;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 0.7rem;
+  text-shadow: 0 0 12px #d85a8a80;
+}
+.life-full-text {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: #e8d0e0;
+  text-align: justify;
+}
 
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
