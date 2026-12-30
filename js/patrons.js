@@ -4,8 +4,8 @@
   const PATRONS = [
     { name: 'Верфольфик', rank: 'dost',  gender: 'f' },
     { name: 'Нико',       rank: 'dost',  gender: 'm' },
-    { name: 'Ринат',      rank: 'plain' },
-    { name: 'Лодбер',     rank: 'plain' }
+    { name: 'Ринат',      rank: 'dost',  gender: 'm' },
+    { name: 'Лодбер',     rank: 'dost',  gender: 'm' }
   ];
 
   const listEl = document.getElementById('patronsList');
