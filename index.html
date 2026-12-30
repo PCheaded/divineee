@@ -7,28 +7,23 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- Динамический фон (меняется по времени суток) -->
+  <!-- Динамический фон -->
   <canvas id="bgCanvas" class="bg-canvas"></canvas>
 
   <!-- Секретная тема 4 мая: распятый Дарт Вейдер -->
   <div class="may4-vader" id="may4Vader" aria-hidden="true">
     <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
-      <!-- Крест -->
       <rect x="188" y="10" width="24" height="230" fill="#1a0a2a" stroke="#4a2a6a" stroke-width="2"/>
       <rect x="100" y="60" width="200" height="20" fill="#1a0a2a" stroke="#4a2a6a" stroke-width="2"/>
-      <!-- Шлем -->
       <path d="M150 90 Q200 60 250 90 L255 130 Q200 160 145 130 Z"
             fill="#0d0714" stroke="#6a3a8a" stroke-width="2"/>
       <path d="M165 105 L185 115 L175 125 Z" fill="#b05ad8" opacity="0.8"/>
       <path d="M235 105 L215 115 L225 125 Z" fill="#b05ad8" opacity="0.8"/>
       <rect x="185" y="135" width="30" height="10" rx="3" fill="#0d0714" stroke="#6a3a8a" stroke-width="1.5"/>
-      <!-- Плащ / тело -->
       <path d="M120 160 Q200 130 280 160 L300 250 L100 250 Z"
             fill="#120a1a" stroke="#4a2a6a" stroke-width="2"/>
-      <!-- Руки -->
       <path d="M130 170 L90 150 L95 165 L135 185 Z" fill="#120a1a" stroke="#4a2a6a" stroke-width="1.5"/>
       <path d="M270 170 L310 150 L305 165 L265 185 Z" fill="#120a1a" stroke="#4a2a6a" stroke-width="1.5"/>
-      <!-- Ноги -->
       <path d="M160 250 L150 230 L175 235 Z" fill="#120a1a"/>
       <path d="M240 250 L250 230 L225 235 Z" fill="#120a1a"/>
     </svg>
@@ -78,6 +73,11 @@
           <span class="clock-date" id="clockDate">—</span>
         </div>
 
+        <!-- Индикатор жития -->
+        <button class="life-indicator" id="lifeIndicator" type="button">
+          Житие: <span id="lifeCount">0</span> / <span id="lifeTotal">12</span>
+        </button>
+
         <button class="btn sin-btn" id="sinBtn">Грешить</button>
         <button class="btn ach-btn" id="achBtn">Достижения</button>
         <button class="btn conf-btn" id="confBtn">Вымолвить грехи</button>
@@ -119,7 +119,6 @@
             <button class="prayer-stop-btn" id="stopPrayerBtn">Прервать</button>
           </div>
 
-          <!-- Регулятор громкости -->
           <div class="volume-control" id="volumeControl">
             <span class="volume-icon" id="volumeIcon">🔊</span>
             <input type="range" class="volume-slider" id="volumeSlider" name="volume"
@@ -128,7 +127,6 @@
             <span class="volume-value" id="volumeValue">70%</span>
           </div>
 
-          <!-- Бегущая строка на латыни -->
           <div class="prayer-marquee" id="prayerMarquee">
             <div class="marquee-track" id="marqueeTrack">
               <span class="marquee-text" id="marqueeText"></span>
@@ -150,7 +148,6 @@
           </div>
           <div class="days-grid" id="daysGrid"></div>
 
-          <!-- Свиток 1 -->
           <div class="scroll" id="dayScroll" style="display:none;">
             <div class="scroll-top"></div>
             <div class="scroll-body">
@@ -161,7 +158,6 @@
             <div class="scroll-bottom"></div>
           </div>
 
-          <!-- Свиток 2 -->
           <div class="scroll scroll-second" id="dayScroll2" style="display:none;">
             <div class="scroll-top"></div>
             <div class="scroll-body">
@@ -190,9 +186,9 @@
     <div class="gear-decoration">⚙️</div>
   </div>
 
-  <!-- ===== МОДАЛЬНЫЕ ОКНА (вне .divine-machine) ===== -->
+  <!-- ===== МОДАЛЬНЫЕ ОКНА ===== -->
 
-  <!-- Модальное окно: колесо смертных грехов -->
+  <!-- Колесо грехов -->
   <div class="sin-modal" id="sinModal" aria-hidden="true">
     <div class="sin-modal-backdrop" id="sinBackdrop"></div>
     <div class="sin-modal-content">
@@ -200,22 +196,19 @@
         <h3>⚔️ Семь смертных грехов</h3>
         <button class="sin-close" id="sinClose" aria-label="Закрыть">✕</button>
       </div>
-
       <div class="sin-wheel-wrap">
         <div class="sin-wheel-pointer"></div>
         <div class="sin-wheel" id="sinWheel"></div>
       </div>
-
       <div class="sin-result" id="sinResult">
         <div class="sin-result-latin" id="sinResultLatin"></div>
         <div class="sin-result-ru" id="sinResultRu"></div>
       </div>
-
       <div class="sin-game" id="sinGame"></div>
     </div>
   </div>
 
-  <!-- Модальное окно: достижения -->
+  <!-- Достижения -->
   <div class="ach-modal" id="achModal" aria-hidden="true">
     <div class="ach-modal-backdrop" id="achBackdrop"></div>
     <div class="ach-modal-content">
@@ -223,8 +216,6 @@
         <h3>🏆 Достижения</h3>
         <button class="ach-close" id="achClose" aria-label="Закрыть">✕</button>
       </div>
-
-      <!-- Проигрыватель -->
       <div class="ach-player" id="achPlayer">
         <div class="ach-player-base">
           <div class="ach-player-platter" id="achPlatter">
@@ -233,35 +224,29 @@
               <div class="ach-player-hole"></div>
             </div>
           </div>
-
           <div class="ach-player-tonearm" id="achTonearm">
             <div class="ach-tonearm-pivot"></div>
             <div class="ach-tonearm-rod"></div>
             <div class="ach-tonearm-head"></div>
           </div>
-
           <div class="ach-player-controls">
             <button class="ach-player-btn" id="achPlayBtn" aria-label="Играть">▶</button>
             <button class="ach-player-btn" id="achStopBtn" aria-label="Стоп">■</button>
           </div>
-
           <div class="ach-player-caption" id="achPlayerCaption">Выберите достижение</div>
         </div>
       </div>
-
       <div class="ach-progress">
         <div class="ach-progress-bar"><div class="ach-progress-fill" id="achProgressFill"></div></div>
         <div class="ach-progress-text" id="achProgressText">0 / 0</div>
       </div>
-
       <div class="ach-list" id="achList"></div>
     </div>
   </div>
 
-  <!-- Всплывающие уведомления достижений -->
   <div class="ach-toasts" id="achToasts"></div>
 
-  <!-- Модальное окно: вымаливание грехов -->
+  <!-- Вымолвить грехи -->
   <div class="conf-modal" id="confModal" aria-hidden="true">
     <div class="conf-modal-backdrop" id="confBackdrop"></div>
     <div class="conf-modal-content">
@@ -329,13 +314,31 @@
     </div>
   </div>
 
+  <!-- Житие Сошедшей -->
+  <div class="life-modal" id="lifeModal" aria-hidden="true">
+    <div class="life-modal-backdrop" id="lifeBackdrop"></div>
+    <div class="life-modal-content">
+      <div class="life-modal-header">
+        <h3>📜 Житие Сошедшей</h3>
+        <button class="life-close" id="lifeClose" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="life-body" id="lifeBody">
+        <div class="life-empty" id="lifeEmpty">Пока собрано мало строк. Загляни в свитки праздников.</div>
+        <div class="life-list" id="lifeList"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Боковой список меценатов -->
   <aside class="patrons-panel" id="patronsPanel" aria-label="Меценаты храма">
     <div class="patrons-title">Меценаты</div>
     <ul class="patrons-list" id="patronsList"></ul>
   </aside>
 
-  <!-- Скрытые аудио-элементы: три хора -->
+  <!-- Подвал-зацепка -->
+  <footer class="footer-line" id="footerLine" aria-live="polite"></footer>
+
+  <!-- Хоры -->
   <audio id="choirAudio1" loop preload="none" style="display:none">
     <source src="music/choir/Dies_nox_et_omnia.mp3" type="audio/mpeg">
   </audio>
@@ -346,7 +349,7 @@
     <source src="music/choir/Floret_Silva.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- Плеер для пластинок достижений -->
+  <!-- Плеер достижений -->
   <audio id="achPlayerAudio" preload="none" style="display:none"></audio>
 
   <!-- Скрипты -->
@@ -355,6 +358,8 @@
   <script src="js/sfx.js"></script>
   <script src="js/candle.js"></script>
   <script src="js/calendar.js"></script>
+  <script src="js/life.js"></script>
+  <script src="js/footer.js"></script>
   <script src="js/tasks.js"></script>
   <script src="js/prayer.js"></script>
   <script src="js/sin.js"></script>
