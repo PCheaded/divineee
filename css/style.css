@@ -3301,6 +3301,235 @@ body.may4 .divine-machine {
   text-align: justify;
 }
 
+/* ===== ГОРДЫНЯ (Superbia) ===== */
+.sup-mirror {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+}
+.sup-mirror-glass {
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #1a2430 0%, #0a1018 70%);
+  border: 3px solid #4a5a6a;
+  box-shadow: inset 0 0 24px #000000cc, 0 0 20px #4a5a6a60;
+  cursor: crosshair;
+  touch-action: none;
+}
+.sup-crown {
+  position: absolute;
+  top: 4px;
+  font-size: 2rem;
+  opacity: 0.25;
+  filter: drop-shadow(0 0 8px #ffd080);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+.sup-meter {
+  width: 160px;
+  height: 6px;
+  background: #1a1e23;
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px #000;
+}
+.sup-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6a8ac8, #d8a8f0);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+.sup-hint {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: #8a8f98;
+  text-align: center;
+  font-style: italic;
+}
+
+.sup-pedestal { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.sup-arena {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(180deg, #14181d 0%, #0e1114 100%);
+  border: 1px solid #2a3038;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+.sup-rider {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  font-size: 1.6rem;
+  transition: bottom 0.15s ease;
+}
+.sup-rider.you { filter: drop-shadow(0 0 6px #8ac0f0); }
+.sup-rider.rival { filter: drop-shadow(0 0 6px #d85a5a); left: 30%; }
+.sup-rider.rival { left: 70%; }
+.sup-label {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #8ac0f0;
+}
+.sup-label.rival { color: #d85a5a; }
+.sup-btn {
+  background: linear-gradient(145deg, #2a2430, #1a161e);
+  border: 1px solid #6a5a7a;
+  color: #d8c8e0;
+  padding: 0.5rem 1.6rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: 0.2s;
+}
+.sup-btn:hover {
+  border-color: #a392c8;
+  color: #fff;
+  box-shadow: 0 0 14px #a392c870;
+}
+.sup-timer {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #e8d9b8;
+  font-variant-numeric: tabular-nums;
+}
+.sup-result {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-align: center;
+  min-height: 1.4rem;
+  color: #c8b8a0;
+}
+
+/* ===== АЛЧНОСТЬ (Avaritia) ===== */
+.ava-jar { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.ava-hud, .gula-hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: #c8b8a0;
+  padding: 0 0.2rem;
+}
+.ava-hud span span, .gula-hud span span {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #e8d9b8;
+}
+.ava-field {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  background: radial-gradient(circle at 50% 100%, #1a1408 0%, #0e0a04 100%);
+  border: 1px solid #3a2a1a;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+.ava-coin {
+  position: absolute;
+  font-size: 1.4rem;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #ffd080);
+  transition: top 0.1s linear;
+  user-select: none;
+}
+.ava-result, .gula-result {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-align: center;
+  min-height: 1.4rem;
+  color: #c8b8a0;
+}
+
+.ava-balance { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.ava-balance-bar {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  height: 36px;
+  background: #14181d;
+  border: 1px solid #3a2a1a;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+.ava-balance-zone {
+  position: absolute;
+  left: 30%;
+  width: 40%;
+  top: 0; bottom: 0;
+  background: linear-gradient(180deg, #ffd08040, #ffb04020);
+  border-left: 1px solid #ffd08080;
+  border-right: 1px solid #ffd08080;
+}
+.ava-balance-marker {
+  position: absolute;
+  top: 50%;
+  width: 12px; height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8e0, #ffd080 60%, #b0803a);
+  box-shadow: 0 0 10px #ffd080;
+}
+.ava-balance-gold, .ava-balance-timer {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: #e8d9b8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== ЧРЕВОУГОДИЕ (Gula) ===== */
+.gula-bites { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.gula-field {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  background: radial-gradient(circle at 50% 0%, #2a1810 0%, #140c08 100%);
+  border: 1px solid #3a2418;
+  border-radius: 0.8rem;
+  overflow: hidden;
+}
+.gula-item {
+  position: absolute;
+  font-size: 1.6rem;
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px #ffb080);
+  user-select: none;
+  animation: gula-pop 0.2s ease;
+}
+@keyframes gula-pop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.gula-table { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+.gula-field-table { background: radial-gradient(circle at 50% 100%, #2a1e12 0%, #140c08 100%); }
+.gula-plate {
+  position: absolute;
+  font-size: 1.6rem;
+  cursor: pointer;
+  filter: drop-shadow(0 0 8px #ffd080);
+  transition: filter 0.15s;
+  user-select: none;
+  animation: gula-pop 0.2s ease;
+}
+.gula-plate:hover { filter: drop-shadow(0 0 12px #fff8e0); }
+
 @media (max-width: 800px) {
   .machine-grid { grid-template-columns: 1fr; }
   .divine-machine { padding: 1.5rem; }
